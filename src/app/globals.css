@@ -248,6 +248,17 @@
     }
   }
 
+  /* Son exact inverse : les raccourcis clavier, qui supposent un clavier. */
+  .pointer-only {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pointer-only {
+      display: block;
+    }
+  }
+
   /* Chiffre éditorial : progression, XP, score, série. */
   .numeral {
     font-family: var(--font-mono);

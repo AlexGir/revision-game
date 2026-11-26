@@ -39,7 +39,14 @@ export function SessionSummary({
       <div className="animate-fade-up">
         <p className="eyebrow text-accent-text dark:text-accent">Session terminée</p>
 
-        <p className="numeral display-lg mt-4 font-display">{summary.accuracy} %</p>
+        {/*
+          Le score est le titre de l'écran. Le suffixe masqué visuellement
+          évite un `h1` qui se lirait « 80 % » tout court dans la liste des
+          titres d'un lecteur d'écran.
+        */}
+        <h1 className="numeral display-lg mt-4 font-display">
+          {summary.accuracy} %<span className="sr-only"> de réussite</span>
+        </h1>
 
         <p className="mt-2 text-muted">
           {summary.correctCount} bonne{summary.correctCount > 1 ? 's' : ''} réponse

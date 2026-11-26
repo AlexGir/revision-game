@@ -46,7 +46,9 @@ export function xpForSession(input: XpInput): XpBreakdown {
     });
   }
 
-  lines.push({ label: 'Session terminée', amount: XP_RULES.sessionCompleted });
+  // Pas « session terminée » : c'est déjà le titre de l'écran de fin, et deux
+  // fois la même phrase sur un écran le rend illisible.
+  lines.push({ label: 'Aller au bout', amount: XP_RULES.sessionCompleted });
 
   if (input.totalCount > 0 && input.correctCount === input.totalCount) {
     lines.push({ label: 'Sans faute', amount: XP_RULES.perfectSession });

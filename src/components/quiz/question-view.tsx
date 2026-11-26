@@ -29,10 +29,13 @@ export function QuestionView({
   const question = entry.ref.question;
   const answered = entry.answer !== undefined;
 
+  // L'énoncé est le titre de l'écran : c'est le `h1` de la page de session,
+  // qui n'en a pas d'autre. Le bandeau de progression, lui, est de la
+  // navigation, pas un titre.
   const prompt = (
-    <h2 className="display-sm font-display">
+    <h1 className="display-sm font-display">
       <RichText>{question.prompt}</RichText>
-    </h2>
+    </h1>
   );
 
   const context = question.context ? (

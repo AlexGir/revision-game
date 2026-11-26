@@ -112,6 +112,12 @@ entre deux runtimes. Quatre couches, dépendances à sens unique.
 - **Zod est la source de vérité des contenus**, et les types en sont inférés. La validation
   tourne dans les tests (`src/content/catalog.test.ts`), pas au runtime : les contenus sont
   compilés, donc une structure invalide est une erreur de CI.
+- **Zod ne tourne au runtime qu'aux frontières.** Il y en a une seule aujourd'hui : le fichier
+  de sauvegarde importé (`core/backup-schema.ts`). Les contenus pédagogiques sont compilés,
+  donc validés en CI et pas au chargement.
+- **Chaque écran a un `h1`** : l'énoncé pendant une session, le score sur l'écran de fin. Un
+  geste tactile et un raccourci clavier doublent toujours une commande visible, et leur
+  indication n'apparaît que sur le type de pointeur concerné (`.touch-only`, `.pointer-only`).
 - **Pas de Markdown dans les contenus.** La seule syntaxe en ligne rendue est le backtick,
   transformé en `<code>` par `RichText`. Des astérisques pour mettre en valeur s'afficheraient
   littéralement : pour une mise en valeur, employer les guillemets français, et pour une
@@ -175,7 +181,9 @@ Repris de `portfolio-platform`, sans modification des valeurs : voir `src/app/gl
 - [x] Phase 4 — gamification visible hors session : bandeau de niveau et de série sur
       l'accueil, progression sur chaque carte de sujet, page `/statistiques` (chiffres clés,
       progression par sujet, succès, historique des sessions)
-- [ ] Phase 5 — finitions : responsive, animations, accessibilité, cas limites, e2e
+- [x] Phase 5 — finitions : raccourcis clavier en session, longueur de session en préférence,
+      export et import des données, passe d'accessibilité, adaptateur IndexedDB testé contre
+      `fake-indexeddb`
 
 Décisions détaillées : [`docs/decisions.md`](docs/decisions.md).
 Architecture détaillée : [`docs/architecture.md`](docs/architecture.md).

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { summarize } from '@/core/quiz/session';
 import type { RevisionMode } from '@/core/types';
+import { useAnswerShortcuts } from '@/features/use-answer-shortcuts';
 import { useRevisionSession } from '@/features/use-revision-session';
 import { buttonStyles } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
@@ -35,6 +36,13 @@ export function RevisionSession({
   const session = useRevisionSession({ subjectId, mode });
   const { state, entry } = session;
 
+  useAnswerShortcuts({
+    question: entry?.ref.question ?? null,
+    phase: state?.phase ?? 'answering',
+    onAnswer: session.answer,
+    onNext: session.next,
+  });
+
   if (session.status === 'empty') {
     return (
       <Container narrow className="py-16">
@@ -53,7 +61,10 @@ export function RevisionSession({
   if (!state || !entry) {
     return (
       <Container narrow className="py-16">
-        <p className="eyebrow text-muted">Préparation de la session…</p>
+        {/* Annoncé : la préparation lit le stockage, donc elle peut durer. */}
+        <p role="status" className="eyebrow text-muted">
+          Préparation de la session…
+        </p>
       </Container>
     );
   }
@@ -92,7 +103,16 @@ export function RevisionSession({
 
           {state.phase === 'feedback' ? (
             <AnswerFeedback entry={entry} isLast={isLast} onNext={session.next} />
-          ) : null}
+          ) : (
+            // Visible seulement sur un pointeur fin : annoncer des touches à
+            // quelqu'un qui n'a pas de clavier n'aide personne.
+            <p className="pointer-only eyebrow mt-8 text-muted">
+              {entry.ref.question.format === 'multiple-choice'
+                ? '1 à 4 pour répondre'
+                : 'V ou F pour répondre'}
+              {' · Entrée pour continuer'}
+            </p>
+          )}
         </div>
       </Container>
     </>

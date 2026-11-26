@@ -174,6 +174,59 @@ rapporté au total du sujet. Revoir trois fois la même question ne fait pas ava
 connaissance du sujet, alors que le taux de bonnes réponses, affiché à côté, dit autre chose :
 la régularité. Les deux chiffres cohabitent parce qu'ils ne répondent pas à la même question.
 
+## 2026-11-26 — Raccourcis clavier, annoncés seulement là où il y a un clavier
+
+`1` à `4` (ou `a` à `d`) répondent à un QCM, `v` et `f` à une affirmation, `Entrée` passe à la
+suite. Réviser au clavier change la nature de l'exercice : on enchaîne sans quitter l'énoncé
+des yeux. Les combinaisons avec Ctrl, Alt ou Cmd sont laissées au navigateur, et les frappes
+dans un champ de saisie sont ignorées, pour le jour où un format à réponse libre existera.
+
+L'indication des touches n'apparaît que sous `(hover: hover) and (pointer: fine)`, exactement
+comme l'indication de glissement n'apparaît que sur un pointeur grossier. Annoncer des touches
+à quelqu'un qui n'a pas de clavier est du bruit.
+
+## 2026-11-26 — La longueur de session est une préférence, pas une option d'URL
+
+Cinq, dix ou vingt questions, choisi sur l'écran du sujet et enregistré dans le même stockage
+que le reste. La session lit la préférence au démarrage, donc elle attend un aller-retour avec
+IndexedDB avant d'afficher la première question : c'est quelques millisecondes, et cela évite
+de trimballer la valeur dans l'URL ou dans un état partagé entre écrans.
+
+Si le stockage est inaccessible, la session a lieu quand même avec la valeur par défaut. On ne
+refuse pas de réviser parce qu'une préférence est illisible.
+
+## 2026-11-26 — Export et import en JSON, validés par Zod
+
+Toute la progression vit dans un seul navigateur : sans export, vider son cache l'efface sans
+recours. Un fichier JSON lisible est la forme la plus simple qui tienne cette promesse, et il
+resservira le jour où un compte en ligne existera.
+
+C'est la **seule frontière de l'application où des données arrivent de l'extérieur**, donc le
+seul endroit où Zod s'exécute au runtime. Un fichier qui n'a ni `schemaVersion` ni `profile`
+reçoit un message générique (« ce n'est pas une sauvegarde ») plutôt qu'un champ manquant :
+la personne s'est trompée de fichier, pas de contenu. Une sauvegarde d'une version de schéma
+plus récente est refusée par le dépôt.
+
+L'import **remplace** les enregistrements de même identifiant et conserve les autres, ce qui
+est dit dans l'interface avant le clic.
+
+## 2026-11-26 — Le bloc de sauvegarde vit hors des branches de la page
+
+Trouvé par le test e2e : rendu dans chaque branche (page vide / page remplie), le composant
+était démonté au moment où un import réussi remplissait la page, et son message de
+confirmation disparaissait aussitôt affiché. Il est maintenant rendu à la même position de
+l'arbre dans les deux cas, ce qui lui conserve son état.
+
+## 2026-11-26 — Cas limites connus et assumés
+
+- **Quitter une session en cours ne garde rien.** Les réponses sont écrites à la clôture, en
+  un lot. Les persister une par une compliquerait le moteur pour un cas rare dans des sessions
+  de cinq à vingt questions. À revoir si les sessions s'allongent.
+- **Deux onglets ouverts peuvent se marcher dessus** sur les XP du profil : la dernière
+  écriture gagne. L'historique des réponses, lui, est additif et ne se perd pas.
+- **Les écritures de fin de session ne sont pas atomiques entre les magasins** (voir plus
+  haut) : les réponses passent en premier.
+
 ## 2026-11-26 — Contenus d'amorçage à relire
 
 Les deux sujets livrés en phase 2 (JavaScript, 16 questions ; Espagnol, 6 questions) existent

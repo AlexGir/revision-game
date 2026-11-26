@@ -30,6 +30,12 @@ pnpm dev     # http://localhost:3200
 
 Aucune modification du moteur de révision n'est nécessaire.
 
+## Sauvegarder sa progression
+
+Les réponses, les XP, la série et les succès vivent dans IndexedDB, dans **ce navigateur
+uniquement**. La page `/statistiques` permet d'exporter le tout en JSON et de le réimporter,
+avant de vider son cache ou de changer d'appareil.
+
 ## Documentation
 
 - [`CLAUDE.md`](CLAUDE.md) : conventions et instructions permanentes.

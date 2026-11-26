@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Container } from '@/components/ui/container';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
+import { SessionLengthPicker } from '@/components/subject/session-length-picker';
 
 /**
  * Écran 2 : choix du mode de révision.
@@ -99,6 +100,10 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
                 </li>
               ))}
             </ul>
+
+            <div className="mt-10">
+              <SessionLengthPicker />
+            </div>
           </Container>
         </section>
 

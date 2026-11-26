@@ -14,7 +14,7 @@ import {
 import { localDay } from '@/core/gamification/streak';
 import { completeSession, type SessionOutcome } from '@/core/progress-service';
 import { DEFAULT_SESSION_LENGTH, LOCAL_PROFILE_ID, type RevisionMode } from '@/core/types';
-import { content, progressRepositories } from '@/storage';
+import { content, preferences, progressRepositories } from '@/storage';
 
 /**
  * Le pont entre l'interface et le moteur.
@@ -34,7 +34,11 @@ export type SessionStatus = 'preparing' | 'empty' | 'playing' | 'finished';
 export interface UseRevisionSessionInput {
   subjectId: string;
   mode: RevisionMode;
-  /** Nombre de questions visé. Plus court si le sujet en a moins. */
+  /**
+   * Nombre de questions visé. Par défaut celui des préférences, lui-même à
+   * `DEFAULT_SESSION_LENGTH` tant que rien n'a été choisi. Plus court si le
+   * sujet a moins de questions dans ce format.
+   */
   length?: number;
 }
 
@@ -54,7 +58,7 @@ export interface RevisionSessionController {
 }
 
 export function useRevisionSession(input: UseRevisionSessionInput): RevisionSessionController {
-  const { subjectId, mode, length = DEFAULT_SESSION_LENGTH } = input;
+  const { subjectId, mode, length } = input;
 
   const [state, setState] = useState<SessionState | null>(null);
   const [status, setStatus] = useState<SessionStatus>('preparing');
@@ -63,9 +67,21 @@ export function useRevisionSession(input: UseRevisionSessionInput): RevisionSess
   const startedRef = useRef(false);
   const savedRef = useRef(false);
 
-  const start = useCallback(() => {
+  const start = useCallback(async () => {
+    // La longueur vient des préférences, qui vivent dans le même stockage que
+    // le reste. Si ce stockage est inaccessible, la session a quand même lieu
+    // avec la valeur par défaut : on ne refuse pas de réviser pour si peu.
+    let limit = length;
+    if (limit === undefined) {
+      try {
+        limit = (await preferences.get(LOCAL_PROFILE_ID)).sessionLength;
+      } catch {
+        limit = DEFAULT_SESSION_LENGTH;
+      }
+    }
+
     const questions = selectQuestions(content.listQuestions(subjectId), {
-      limit: length,
+      limit,
       formats: formatsForMode(mode),
     });
 
@@ -94,7 +110,7 @@ export function useRevisionSession(input: UseRevisionSessionInput): RevisionSess
   useEffect(() => {
     if (startedRef.current) return;
     startedRef.current = true;
-    start();
+    void start();
   }, [start]);
 
   const dispatch = useCallback((action: SessionAction) => {
@@ -157,7 +173,7 @@ export function useRevisionSession(input: UseRevisionSessionInput): RevisionSess
     saveError,
     answer,
     next,
-    restart: start,
+    restart: () => void start(),
   };
 }
 
