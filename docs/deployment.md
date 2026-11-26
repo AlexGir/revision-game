@@ -1,5 +1,10 @@
 # Déploiement
 
+> **En production depuis le 26 novembre 2026** : `https://revisions.alexandregiraud.tech`,
+> dépôt cloné dans `/opt/revision-game`, secrets et `DEPLOY_ENABLED` posés, certificat
+> Let's Encrypt délivré. Les sections ci-dessous restent le runbook de référence, pour une
+> réinstallation ou un diagnostic.
+
 Cible : le VPS Hostinger qui héberge déjà `alexandregiraud.tech`, `dev.alexandregiraud.tech` et
 `analytics.alexandregiraud.tech`. Ce stack s'y ajoute sans rien déplacer.
 

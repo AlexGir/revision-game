@@ -191,6 +191,9 @@ Repris de `portfolio-platform`, sans modification des valeurs : voir `src/app/gl
 
 ### Déploiement
 
+**En ligne depuis le 26 novembre 2026** sur https://revisions.alexandregiraud.tech (certificat
+Let's Encrypt émis par le Traefik du VPS, déploiement automatique actif).
+
 Même VPS et même pipeline que les deux portfolios : image Docker, Compose, étiquettes sur le
 Traefik déjà en place, déploiement SSH depuis GitHub Actions à chaque push sur `main`.
 Runbook complet : [`docs/deployment.md`](docs/deployment.md). Deux règles qui coûtent cher
