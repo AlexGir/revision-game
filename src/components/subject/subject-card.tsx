@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { questionCount } from '@/content/catalog';
 import type { Subject } from '@/content/types';
 import { Badge } from '@/components/ui/badge';
+import { SubjectProgressLine } from './subject-progress-line';
 
 /**
  * Carte d'un sujet sur l'écran de sélection.
@@ -45,6 +46,8 @@ export function SubjectCard({ subject }: { subject: Subject }) {
             <Badge>{`${count} question${count > 1 ? 's' : ''}`}</Badge>
             <Badge>{`${subject.chapters.length} chapitre${subject.chapters.length > 1 ? 's' : ''}`}</Badge>
           </div>
+
+          <SubjectProgressLine subjectId={subject.id} total={count} />
         </div>
       </Link>
     </li>

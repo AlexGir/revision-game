@@ -139,6 +139,41 @@ et l'écran le dit.
 À retenir pour les tests : attendre « Session terminée » ne garantit pas que la base est
 écrite. Le test e2e attend le bloc d'XP, qui lui en dépend.
 
+## 2026-11-26 — Une seule lecture de la progression par page
+
+`loadProgress` construit un instantané complet (profil, niveau, série, statistiques, maîtrise,
+succès, historique) en un passage, et un contexte client le partage. Sans lui, chaque carte de
+sujet ouvrirait sa propre transaction IndexedDB pour afficher trois chiffres.
+
+Conséquence : les écrans qui montrent la progression sont des composants bêtes qui reçoivent
+l'instantané en propriété, donc testables sans stockage. Seuls trois composants connaissent le
+contexte.
+
+## 2026-11-26 — Ce qui n'existe pas encore ne s'affiche pas
+
+Le bandeau de niveau ne paraît qu'une fois une question traitée, et la page de statistiques
+affiche une invitation plutôt qu'un écran de zéros. Un niveau 1 à zéro XP et une série à zéro,
+le premier jour, annoncent un échec avant même d'avoir commencé.
+
+À l'inverse, les succès verrouillés restent visibles avec leur description : un badge caché ne
+motive personne, et la description dit ce qu'il reste à faire.
+
+## 2026-11-26 — Les barres de progression sont toutes de la même couleur
+
+Chaque sujet a son encre, qui l'identifie sur sa vignette. Les barres, elles, restent sur
+l'accent : leur longueur encode une quantité, et repeindre chacune de l'encre de son sujet
+ferait croire que la couleur dit quelque chose de plus. Le sujet est déjà nommé à côté.
+
+Même raison pour les chiffres de la page de statistiques : ils portent une couleur de texte,
+jamais une couleur de donnée.
+
+## 2026-11-26 — « Réussies » compte des questions, pas des réponses
+
+La progression d'un sujet est le nombre de questions distinctes réussies au moins une fois,
+rapporté au total du sujet. Revoir trois fois la même question ne fait pas avancer la
+connaissance du sujet, alors que le taux de bonnes réponses, affiché à côté, dit autre chose :
+la régularité. Les deux chiffres cohabitent parce qu'ils ne répondent pas à la même question.
+
 ## 2026-11-26 — Contenus d'amorçage à relire
 
 Les deux sujets livrés en phase 2 (JavaScript, 16 questions ; Espagnol, 6 questions) existent

@@ -1,4 +1,5 @@
 import type { MultipleChoiceQuestion, TrueFalseQuestion } from '@/content/types';
+import type { ProgressSnapshot } from './progress-snapshot';
 import type { QuestionRef } from './types';
 
 /**
@@ -53,6 +54,25 @@ export function ref(
   chapterId = 'basics',
 ): QuestionRef {
   return { subjectId, chapterId, question };
+}
+
+/** Instantané de progression minimal, à surcharger champ par champ. */
+export function progressSnapshot(overrides: Partial<ProgressSnapshot> = {}): ProgressSnapshot {
+  return {
+    profile: {
+      id: 'local',
+      xpTotal: 0,
+      streak: { current: 0, best: 0, lastActiveDay: null },
+    },
+    level: { level: 1, xpInLevel: 0, xpForNextLevel: 100, percent: 0 },
+    streak: 0,
+    bestStreak: 0,
+    stats: { answered: 0, correct: 0, accuracy: 0, sessionCount: 0, bySubject: [] },
+    mastery: {},
+    unlocked: [],
+    recentSessions: [],
+    ...overrides,
+  };
 }
 
 /** Générateur de hasard déterministe : renvoie les valeurs données, en boucle. */

@@ -115,6 +115,20 @@ Les règles vivent dans `core/gamification/` et nulle part ailleurs.
   depuis midi pour ne pas trébucher sur un changement d'heure.
 - **Succès** : une liste déclarative. Ajouter un badge, c'est ajouter une entrée.
 
+## Lecture de la progression
+
+`core/progress-snapshot.ts` est le pendant en lecture de `core/progress-service.ts` :
+`loadProgress` construit en un passage le profil, le niveau, la série affichable, les
+statistiques, la maîtrise par sujet, les succès débloqués et les dernières sessions.
+
+Côté interface, `features/progress-context.tsx` le charge une fois par page et le partage.
+Trois composants seulement connaissent ce contexte (la ligne de progression d'une carte, le
+bandeau de l'accueil, la page de statistiques) ; tous les autres reçoivent l'instantané en
+propriété, ce qui les rend testables sans stockage.
+
+Le rendu serveur ignore tout de ces données, qui n'existent que dans le navigateur : les
+pages restent statiques et les îlots clients se remplissent après le montage.
+
 ## Évolutions prévues et non construites
 
 Les modèles les permettent, le code ne les anticipe pas :

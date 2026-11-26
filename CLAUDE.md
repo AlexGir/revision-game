@@ -172,9 +172,9 @@ Repris de `portfolio-platform`, sans modification des valeurs : voir `src/app/gl
       contenus, deux sujets d'amorçage (JavaScript, Espagnol)
 - [x] Phase 3 — écrans : choix du mode, question, correction, fin de session, persistance réelle
       dans IndexedDB, swipe en vrai ou faux
-- [ ] Phase 4 — gamification visible hors session : progression sur les cartes de sujet, page
-      de statistiques, série affichée en permanence, liste des succès (les règles sont écrites
-      et testées, et l'écran de fin les montre déjà)
+- [x] Phase 4 — gamification visible hors session : bandeau de niveau et de série sur
+      l'accueil, progression sur chaque carte de sujet, page `/statistiques` (chiffres clés,
+      progression par sujet, succès, historique des sessions)
 - [ ] Phase 5 — finitions : responsive, animations, accessibilité, cas limites, e2e
 
 Décisions détaillées : [`docs/decisions.md`](docs/decisions.md).
