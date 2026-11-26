@@ -1,0 +1,66 @@
+import type { MultipleChoiceQuestion, TrueFalseQuestion } from '@/content/types';
+import type { QuestionRef } from './types';
+
+/**
+ * Fabriques de questions pour les tests des règles métier.
+ *
+ * Elles vivent ici plutôt que dupliquées dans chaque fichier de test : les
+ * règles sont testées sous une dizaine d'angles, et une question valide
+ * demande une bonne douzaine de champs.
+ */
+
+export function mcQuestion(
+  id: string,
+  overrides: Partial<MultipleChoiceQuestion> = {},
+): MultipleChoiceQuestion {
+  return {
+    id,
+    format: 'multiple-choice',
+    difficulty: 'beginner',
+    revision: 1,
+    prompt: `Question ${id}`,
+    choices: [
+      { id: 'a', text: 'A' },
+      { id: 'b', text: 'B' },
+      { id: 'c', text: 'C' },
+      { id: 'd', text: 'D' },
+    ],
+    correctChoiceId: 'a',
+    explanation: [{ type: 'paragraph', text: 'Parce que.' }],
+    ...overrides,
+  };
+}
+
+export function tfQuestion(
+  id: string,
+  overrides: Partial<TrueFalseQuestion> = {},
+): TrueFalseQuestion {
+  return {
+    id,
+    format: 'true-false',
+    difficulty: 'beginner',
+    revision: 1,
+    prompt: `Affirmation ${id}`,
+    answer: true,
+    explanation: [{ type: 'paragraph', text: 'Parce que.' }],
+    ...overrides,
+  };
+}
+
+export function ref(
+  question: MultipleChoiceQuestion | TrueFalseQuestion,
+  subjectId = 'javascript',
+  chapterId = 'basics',
+): QuestionRef {
+  return { subjectId, chapterId, question };
+}
+
+/** Générateur de hasard déterministe : renvoie les valeurs données, en boucle. */
+export function fakeRandom(values: number[]): () => number {
+  let index = 0;
+  return () => {
+    const value = values[index % values.length] ?? 0;
+    index += 1;
+    return value;
+  };
+}

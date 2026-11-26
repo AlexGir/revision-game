@@ -1,0 +1,117 @@
+# Décisions
+
+Journal des décisions structurantes : ce qui a été choisi, pourquoi, et ce que ça coûte.
+Une décision renversée n'est pas effacée, elle est datée et expliquée.
+
+## 2026-11-26 — Application Next.js seule, pas de monorepo
+
+Le projet de référence (`portfolio-platform`) est un monorepo pnpm + Turborepo avec `apps/web`,
+`apps/api`, `packages/shared` et `packages/tsconfig`. Ce projet n'en reprend pas la structure.
+
+`packages/shared` existe pour partager du typage entre deux runtimes ; il n'y en a qu'un ici.
+Turborepo met en cache des tâches entre packages ; il n'y en a qu'un. Garder le squelette
+reviendrait à payer de l'outillage pour une symétrie visuelle.
+
+**Coût** : le jour d'un backend, il faudra déplacer `src/` dans `apps/web/` et recréer trois
+fichiers de configuration. L'opération est mécanique parce que `core/` et `core/ports` sont
+déjà isolés de tout framework.
+
+**Tout le reste est repris à l'identique** : `tsconfig` strict, ESLint flat config, Prettier,
+Vitest, Playwright, structure de la CI, conventions de nommage, design system.
+
+## 2026-11-26 — Contenus en TypeScript, schémas Zod validés dans les tests
+
+Les contenus auraient pu être des fichiers JSON validés au chargement. Ils sont des modules
+TypeScript, et les schémas Zod servent de source de vérité : les types sont inférés, la
+validation complète tourne dans `src/content/catalog.test.ts`.
+
+Un contenu compilé ne peut pas changer entre le build et l'exécution : le valider à chaque
+chargement de page ferait payer à l'utilisateur la vérification d'une chose déjà figée. Les
+mêmes schémas resserviront tels quels si les contenus passent un jour par une API, où la
+validation au runtime devient obligatoire.
+
+**Coût** : les contenus grossissent le bundle. À quelques centaines de questions, il faudra
+charger chaque sujet en import dynamique. Le découpage par dossier le permet déjà.
+
+## 2026-11-26 — IndexedDB via `idb`, seule dépendance ajoutée au stack
+
+`localStorage` aurait suffi au début, mais le volume n'est pas borné (une ligne par réponse),
+il faut des index, et surtout un mécanisme de migration. IndexedDB fournit les trois.
+
+La bibliothèque `idb` (1,3 ko) est la seule dépendance qui n'existe dans aucun des deux
+portfolios. Elle promisifie les requêtes et surveille la fin réelle des transactions, ce qui
+supprime la classe de bugs la plus courante d'IndexedDB. L'alternative était un wrapper maison
+d'environ 80 lignes, à écrire et à tester.
+
+## 2026-11-26 — Unions discriminées pour les questions et les blocs de contenu
+
+Deux formats existent (QCM, vrai/faux) et deux suffisent au MVP. Le choix structurant est que
+le moteur ne les connaît qu'à travers un `switch` exhaustif terminé par `const exhaustive:
+never`. Ajouter un format casse la compilation exactement aux endroits à compléter.
+
+Même mécanisme pour les corrections, qui sont des suites de blocs typés et non des chaînes.
+Un bloc `table` ou `code` dans une explication ne demande aucun pipeline Markdown.
+
+**Exception technique** : `tableBlockSchema` ne porte pas de `.refine` pour vérifier que
+chaque ligne a autant de cellules que d'en-têtes, parce qu'un schéma affiné devient un
+`ZodEffects` que `z.discriminatedUnion` refuse. L'invariant est vérifié dans le test du
+catalogue, ce qui le détecte au même moment.
+
+## 2026-11-26 — Règles métier pures, temps et hasard injectés
+
+Aucune fonction de `core/` n'appelle `Date.now()`, `Math.random()` ou `crypto.randomUUID()`.
+L'horodatage, le générateur aléatoire et le générateur d'identifiants sont passés en paramètre.
+
+C'est ce qui permet de tester une session complète, la série sur plusieurs jours et le tirage
+des questions sans faux timers, sans DOM et sans navigateur. Les 82 tests de la phase 2
+tournent en moins d'une seconde pour cette raison.
+
+**Coût** : les appelants doivent fournir ces valeurs, donc `features/` porte un peu de
+plomberie que l'UI ne voit pas.
+
+## 2026-11-26 — Un seul service de cas d'usage
+
+`core/progress-service.ts` enchaîne enregistrement des réponses, XP, niveau, série et succès.
+Il aurait pu être découpé en un service par agrégat. Il n'y a qu'un enchaînement métier dans
+ce produit, et le découper rendrait le flux plus difficile à suivre sans rien isoler de plus.
+
+**Limite assumée** : les écritures ne sont pas atomiques entre les dépôts. Les réponses sont
+écrites en premier, donc une panne en cours de clôture coûte au pire les XP d'une session.
+
+## 2026-11-26 — Design system repris sans modification, deux rôles ajoutés
+
+Les tokens de `portfolio-platform` sont copiés tels quels, ratios de contraste compris. Deux
+rôles sont ajoutés, qui n'existaient pas sur un site vitrine : `--color-success` et
+`--color-danger`. Chaque valeur fait double emploi, remplie avec son `-fg` et en petit texte
+sur le fond, ce qui évite d'en définir quatre. Ratios mesurés : 6,55:1 et 5,92:1 avec du blanc
+en clair, 10,25:1 et 7,04:1 sur le fond sombre.
+
+La couleur n'est jamais le seul signal d'une correction : icône et libellé l'accompagnent
+toujours.
+
+**Ce qui n'est pas repris** : l'échelle `display-xl` et le scroll reveal
+(`animation-timeline: view()`). Les deux sont faits pour une page éditoriale longue ; une
+session de quiz est une succession d'écrans courts.
+
+**Ce qui est ajouté** : `Button`, `Badge` et `ProgressBar`. Le portfolio n'a aucun composant
+interactif, ses boutons sont des classes écrites sur place. Une application en pose trop pour
+s'en tenir là. Ces composants n'inventent aucune valeur, ils assemblent les tokens.
+
+## 2026-11-26 — Pas de coloration syntaxique dans les blocs de code
+
+Même choix que `portfolio-dev` : colorer une dizaine de lignes ne vaut pas d'embarquer un
+analyseur et un thème chez chaque visiteur. Le `<pre>` reste sélectionnable, copiable et
+lisible sans CSS.
+
+À réexaminer si les extraits s'allongent : la bonne réponse serait alors Shiki au rendu
+serveur, qui n'envoie aucun JavaScript au client, pas une bibliothèque de coloration cliente.
+
+## 2026-11-26 — Contenus d'amorçage à relire
+
+Les deux sujets livrés en phase 2 (JavaScript, 16 questions ; Espagnol, 6 questions) existent
+pour valider le moteur de bout en bout avec les deux formats et deux catégories. Ils ont été
+rédigés avec le code, pas apportés par une source de référence.
+
+**Ils doivent être relus avant d'être considérés comme du contenu de production.** Une
+correction fausse dans une application de révision apprend l'erreur : c'est le risque produit
+principal, et aucune architecture ne le couvre.

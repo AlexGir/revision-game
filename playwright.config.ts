@@ -1,0 +1,28 @@
+import { defineConfig, devices } from '@playwright/test';
+
+const PORT = 3300;
+const baseURL = `http://localhost:${PORT}`;
+
+/**
+ * E2E contre un build de production. Ne jamais lancer cette suite pendant que
+ * `pnpm dev` tourne : le `next build` ci-dessous écrase le `.next` du serveur
+ * de développement, qui répond alors 500 partout.
+ */
+export default defineConfig({
+  testDir: './e2e',
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
+  use: {
+    baseURL,
+    trace: 'on-first-retry',
+  },
+  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  webServer: {
+    command: `pnpm exec next build && pnpm exec next start --port ${PORT}`,
+    url: baseURL,
+    timeout: 120_000,
+    reuseExistingServer: !process.env.CI,
+  },
+});

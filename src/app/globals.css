@@ -1,0 +1,305 @@
+@import 'tailwindcss';
+
+/* Mode sombre piloté par une classe `.dark` sur <html> (posée par ThemeScript). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /*
+   * Palette reprise telle quelle du portfolio (alexandregiraud.tech) : même
+   * near-white froid, même near-black, même violet électrique en trois rôles,
+   * parce qu'aucune valeur unique n'est accessible dans tous les contextes.
+   * Tous les ratios ci-dessous ont été mesurés, pas estimés.
+   */
+  --color-bg: #f4f3f7;
+  --color-fg: #0a0a0f;
+  --color-muted: #5b5966; /* 6,2:1 sur le fond */
+  --color-border: #dcd9e6;
+  --color-rule: #0a0a0f;
+  --color-surface: #eae8f2;
+
+  --color-accent: #5928ff; /* display, et au-delà : 6,62:1 avec du blanc */
+  --color-accent-strong: #4a1ae0; /* surfaces pleines portant du texte : 8,35:1 */
+  --color-accent-text: #4718cc; /* petit texte sur le fond : 8,37:1 */
+  --color-accent-fg: #ffffff;
+
+  /*
+   * Quatre encres rotatives. Dans le portfolio elles numérotent les domaines
+   * d'expertise ; ici elles identifient les sujets. Chacune passe 5,3:1 avec
+   * `--color-ink-fg`, donc elles peuvent être remplies sous du texte et pas
+   * seulement servir de décor.
+   */
+  --color-ink-1: #8b6bff;
+  --color-ink-2: #4fd6c8;
+  --color-ink-3: #ffd23f;
+  --color-ink-4: #ff8fae;
+  --color-ink-fg: #0a0a0f;
+
+  /*
+   * Deux rôles qui n'existaient pas dans le portfolio : la correction.
+   * Chaque valeur fait double emploi, ce qui évite d'en définir quatre :
+   * remplie avec son `-fg` (succès 6,55:1 / erreur 5,92:1 avec du blanc) et
+   * en petit texte sur le fond (5,93:1 / 5,36:1).
+   *
+   * La couleur n'est jamais le seul signal : chaque état porte aussi une icône
+   * et un libellé, pour qui distingue mal le rouge du vert.
+   */
+  --color-success: #0b6b45;
+  --color-success-fg: #ffffff;
+  --color-danger: #c0271a;
+  --color-danger-fg: #ffffff;
+}
+
+.dark {
+  --color-bg: #0b0a12;
+  --color-fg: #f4f3f7;
+  --color-muted: #97949f; /* 6,61:1 */
+  --color-border: #262336;
+  --color-rule: #f4f3f7;
+  --color-surface: #15131f;
+
+  /* Sur le near-black, un violet plus clair couvre les rôles pleins à 5,29:1. */
+  --color-accent: #8b6bff;
+  --color-accent-strong: #8b6bff;
+  --color-accent-text: #b9a3ff; /* 9,14:1 */
+  --color-accent-fg: #0b0a12;
+
+  /* Les encres portent toujours du texte near-black : seul celui-là bascule. */
+  --color-ink-fg: #0b0a12;
+
+  /* 10,25:1 et 7,04:1 sur le fond sombre, texte near-black par-dessus. */
+  --color-success: #34d399;
+  --color-success-fg: #0b0a12;
+  --color-danger: #ff6b5c;
+  --color-danger-fg: #0b0a12;
+}
+
+/*
+ * Voix display. Gardée en variables plutôt qu'en dur pour que toute l'échelle
+ * bouge ensemble si elle est réaccordée.
+ */
+:root {
+  --display-tracking-lg: -0.04em;
+  --display-tracking-md: -0.03em;
+  --display-tracking-sm: -0.02em;
+  --display-weight: 800;
+  --eyebrow-tracking: 0.22em;
+  --grain-opacity: 0.22;
+  --rule-width: 2px;
+}
+
+/*
+ * Tableaux de contenu sous 640px.
+ *
+ * Trois colonnes de texte sont illisibles à 325px, et les faire défiler
+ * latéralement est pire : une comparaison qu'on ne voit pas entière n'est plus
+ * une comparaison. Chaque ligne devient donc un bloc, et chaque cellule est
+ * introduite par le nom de sa colonne via `data-label`. Repris du portfolio,
+ * où le même problème se posait sur les tableaux de décision.
+ */
+@media (max-width: 639px) {
+  .content-table table,
+  .content-table tbody,
+  .content-table tr,
+  .content-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .content-table thead {
+    display: none;
+  }
+
+  .content-table tr {
+    padding-block: 0.75rem;
+  }
+
+  .content-table td {
+    padding: 0.375rem 0;
+  }
+
+  .content-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: var(--eyebrow-tracking);
+    text-transform: uppercase;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /*
+   * Césure automatique sous 640px seulement : à 35-45 caractères par ligne, un
+   * mot long (« personnalisables ») laisse un trou béant en fin de ligne.
+   * `lang="fr"` sur <html> fournit le bon dictionnaire. Le texte n'est jamais
+   * justifié : sans contrôle fin de la césure, la justification crée des
+   * rivières blanches.
+   */
+  @media (max-width: 639px) {
+    p,
+    li,
+    dd,
+    blockquote,
+    figcaption {
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-strong);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /*
+   * Label monospace (« kicker »). Mono plutôt que petites capitales : cela se
+   * lit comme une annotation système et pas comme de la décoration.
+   */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: var(--eyebrow-tracking);
+    text-transform: uppercase;
+  }
+
+  /*
+   * Échelle display fluide. L'application reste volontairement sous le
+   * `display-xl` du portfolio : une page de quiz n'est pas une page
+   * éditoriale, et un titre de 6,5rem au-dessus d'une question la noie.
+   */
+  .display-lg {
+    font-size: clamp(1.875rem, 4.4vw, 3.25rem);
+    font-weight: var(--display-weight);
+    line-height: 1.03;
+    letter-spacing: var(--display-tracking-lg);
+  }
+
+  .display-md {
+    font-size: clamp(1.625rem, 3.2vw, 2.375rem);
+    font-weight: var(--display-weight);
+    line-height: 1.1;
+    letter-spacing: var(--display-tracking-md);
+  }
+
+  .display-sm {
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    font-weight: var(--display-weight);
+    line-height: 1.2;
+    letter-spacing: var(--display-tracking-sm);
+  }
+
+  /* Chiffre éditorial : progression, XP, score, série. */
+  .numeral {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+  }
+
+  /* Filet épais, principal dispositif structurel de la mise en page. */
+  .rule-strong {
+    border-top: var(--rule-width) solid var(--color-rule);
+  }
+
+  /* Grain papier, pour qu'un aplat ne ressemble pas à du CSS nu. */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .dark .grain::before {
+    opacity: calc(var(--grain-opacity) * 0.75);
+  }
+
+  /*
+   * Entrée en CSS pur, sans bibliothèque d'animation JS : le pipeline
+   * style/paint du navigateur la joue indépendamment du timing d'hydratation,
+   * donc un contenu ne peut pas rester bloqué invisible (c'est le mode de
+   * défaillance qui a fait retirer framer-motion du portfolio).
+   *
+   * Dans cette application elle sert à chaque changement de question : la clé
+   * React du conteneur change, le composant est remonté, l'animation rejoue.
+   * Pas de scroll reveal ici, les écrans sont courts.
+   */
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Décalage léger pour une liste de réponses qui apparaît après l'énoncé. */
+  .stagger > *:nth-child(1) {
+    animation-delay: 0.04s;
+  }
+  .stagger > *:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .stagger > *:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .stagger > *:nth-child(4) {
+    animation-delay: 0.16s;
+  }
+}
