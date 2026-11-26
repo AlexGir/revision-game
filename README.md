@@ -36,6 +36,12 @@ Les réponses, les XP, la série et les succès vivent dans IndexedDB, dans **ce
 uniquement**. La page `/statistiques` permet d'exporter le tout en JSON et de le réimporter,
 avant de vider son cache ou de changer d'appareil.
 
+## En ligne
+
+`https://revisions.alexandregiraud.tech`, sur le même VPS et avec le même pipeline que les
+deux portfolios : image Docker, Compose, étiquettes Traefik, déploiement SSH depuis GitHub
+Actions à chaque push sur `main`. Runbook : [`docs/deployment.md`](docs/deployment.md).
+
 ## Documentation
 
 - [`CLAUDE.md`](CLAUDE.md) : conventions et instructions permanentes.

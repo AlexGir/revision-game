@@ -70,3 +70,41 @@ jobs:
 
       - name: Run Playwright
         run: pnpm e2e
+
+  docker-build:
+    name: docker build (web)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # `next/font` va chercher les CSS de polices pendant le build, et cet
+      # appel a déjà échoué dans une image alors que le même build passait en
+      # CI quelques minutes plus tôt. Devant une erreur `next/font`, relancer
+      # ce job avant de chercher une cause dans le code.
+      - name: Build web image
+        run: docker build -f infra/docker/web.Dockerfile -t revisions-web:ci .
+
+  deploy:
+    name: deploy (Hostinger VPS)
+    needs: [verify, e2e, docker-build]
+    # Reste inactif tant que `DEPLOY_ENABLED` n'est pas passé à `true` sur le
+    # dépôt : la CI est donc verte avant même que le VPS connaisse ce projet.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'push' &&
+      vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.HOSTINGER_HOST }}
+          username: ${{ secrets.HOSTINGER_USER }}
+          key: ${{ secrets.HOSTINGER_SSH_KEY }}
+          script: |
+            set -euo pipefail
+            cd /opt/revision-game
+            git fetch origin main
+            git reset --hard origin/main
+            docker compose -f infra/compose.prod.yaml up -d --build

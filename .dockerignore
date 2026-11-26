@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.github
+.turbo
+coverage
+playwright-report
+test-results
+docs
+e2e
+*.log
+.env
+.env.*
+!.env.example

@@ -24,5 +24,10 @@ export default defineConfig({
     url: baseURL,
     timeout: 120_000,
     reuseExistingServer: !process.env.CI,
+    env: {
+      // L'image Docker est construite à part par la CI ; la sortie standalone
+      // n'apporte rien ici et casse le build sur Windows.
+      NEXT_OUTPUT_STANDALONE: 'false',
+    },
   },
 });

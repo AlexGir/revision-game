@@ -76,6 +76,7 @@ entre deux runtimes. Quatre couches, dépendances à sens unique.
 | `src/core/ports` | Interfaces des dépôts. C'est tout ce que `core` connaît de la persistance  |
 | `src/content`    | Sujets, chapitres, questions, corrections. Schémas Zod + types inférés     |
 | `src/storage`    | Adaptateurs : `idb/` (prod), `memory/` (tests), contenu statique           |
+| `infra/`         | Image Docker et Compose de production (VPS Hostinger, Traefik en place)    |
 
 **Règles de dépendance, non négociables :**
 
@@ -184,6 +185,21 @@ Repris de `portfolio-platform`, sans modification des valeurs : voir `src/app/gl
 - [x] Phase 5 — finitions : raccourcis clavier en session, longueur de session en préférence,
       export et import des données, passe d'accessibilité, adaptateur IndexedDB testé contre
       `fake-indexeddb`
+
+- [x] Mise en ligne — `infra/` (image Docker, Compose, étiquettes Traefik) et déploiement
+      automatique par la CI sur `revisions.alexandregiraud.tech`
+
+### Déploiement
+
+Même VPS et même pipeline que les deux portfolios : image Docker, Compose, étiquettes sur le
+Traefik déjà en place, déploiement SSH depuis GitHub Actions à chaque push sur `main`.
+Runbook complet : [`docs/deployment.md`](docs/deployment.md). Deux règles qui coûtent cher
+si on les oublie :
+
+- **Ne jamais ajouter de proxy ni lier 80/443** sur ce VPS : Traefik les occupe pour tous les
+  projets, pas seulement celui-ci.
+- **Une CI verte sur une PR ne garantit rien sur `main`** : un test instable y bloque le
+  déploiement en silence. Vérifier le run après la fusion.
 
 Décisions détaillées : [`docs/decisions.md`](docs/decisions.md).
 Architecture détaillée : [`docs/architecture.md`](docs/architecture.md).

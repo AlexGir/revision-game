@@ -1,0 +1,35 @@
+# Stack de production, pour le VPS Hostinger.
+# Depuis la racine du dépôt :
+#   docker compose -f infra/compose.prod.yaml up -d --build
+#
+# Ce VPS est partagé. Un Traefik (`network_mode: host`, découverte par
+# étiquettes Docker, résolveur de certificats `letsencrypt`) occupe déjà les
+# ports 80 et 443 pour alexandregiraud.tech, dev.alexandregiraud.tech,
+# analytics.alexandregiraud.tech et d'autres projets. Ce stack ne lance donc
+# aucun proxy et ne lie aucun port : il n'expose que des étiquettes que ce
+# Traefik vient lire. Deux proxys ne peuvent pas se partager 80/443, et les
+# autres stacks étaient là avant.
+#
+# Un seul service, et c'est voulu :
+#   - pas de base de données, puisque toute la progression vit dans
+#     IndexedDB, côté navigateur ;
+#   - pas de service de mesure d'audience, puisque l'application est
+#     personnelle : il n'y a qu'un visiteur, et c'est son auteur.
+#
+# Les noms de routeurs sont préfixés `revisions-` : l'espace de noms de
+# Traefik est partagé avec tous les autres stacks de cette machine.
+
+name: revisions-prod
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: infra/docker/web.Dockerfile
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.revisions-web.rule=Host(`revisions.alexandregiraud.tech`)
+      - traefik.http.routers.revisions-web.entrypoints=websecure
+      - traefik.http.routers.revisions-web.tls.certresolver=letsencrypt
+      - traefik.http.services.revisions-web.loadbalancer.server.port=3000
