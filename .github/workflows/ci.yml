@@ -68,6 +68,13 @@ jobs:
       - name: Install Chromium
         run: pnpm e2e:install
 
+      # Playwright construit l'application avant de la servir, et ce build
+      # passe par `next/font`, qui va chercher les CSS de polices sur le
+      # réseau. Cet appel échoue parfois alors que le même build vient de
+      # passer dans un autre job : devant une erreur
+      # « TypeError: Cannot read properties of null (reading '1') », relancer
+      # le job avant de chercher une cause dans le code. C'est arrivé le
+      # 26 novembre 2026, et sur le portfolio avant ça.
       - name: Run Playwright
         run: pnpm e2e
 

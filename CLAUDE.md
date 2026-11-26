@@ -188,6 +188,9 @@ Repris de `portfolio-platform`, sans modification des valeurs : voir `src/app/gl
 
 - [x] Mise en ligne — `infra/` (image Docker, Compose, étiquettes Traefik) et déploiement
       automatique par la CI sur `revisions.alexandregiraud.tech`
+- [x] Installation sur l'écran d'accueil — manifeste, icônes rendues par
+      `pnpm icons:capture`, couleur d'habillage déclinée en clair et en sombre. Pas de
+      service worker tant qu'un besoin hors ligne n'est pas exprimé.
 
 ### Déploiement
 
