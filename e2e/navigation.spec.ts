@@ -31,6 +31,25 @@ test('une route inconnue rend la page 404', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText("n'existe pas");
 });
 
+test("le manifeste et ses icônes sont servis, donc l'application est installable", async ({
+  page,
+  request,
+}) => {
+  await page.goto('/');
+  const href = await page.locator('link[rel="manifest"]').getAttribute('href');
+  expect(href).toBeTruthy();
+
+  const manifest: unknown = await (await request.get(href!)).json();
+  const data = manifest as { display?: string; icons?: { src: string }[] };
+  expect(data.display).toBe('standalone');
+  expect(data.icons?.length).toBeGreaterThan(0);
+
+  for (const icon of data.icons ?? []) {
+    expect((await request.get(icon.src)).status(), icon.src).toBe(200);
+  }
+  expect((await request.get('/icons/apple-touch-icon.png')).status()).toBe(200);
+});
+
 test('le thème sombre se mémorise', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /thème/ }).click();

@@ -38,6 +38,9 @@ export const metadata: Metadata = {
   description: 'Sessions de révision courtes et interactives, sur tous les sujets.',
   // Application personnelle : rien à indexer.
   robots: { index: false, follow: false },
+  icons: { apple: '/icons/apple-touch-icon.png' },
+  // iOS 17 suit le manifeste, les versions antérieures ces balises-là.
+  appleWebApp: { capable: true, title: 'Révisions', statusBarStyle: 'default' },
 };
 
 /**
@@ -46,6 +49,15 @@ export const metadata: Metadata = {
  */
 export const viewport: Viewport = {
   colorScheme: 'light dark',
+  /**
+   * Couleur de l'habillage du navigateur, et de la barre d'état une fois
+   * l'application installée. Deux valeurs plutôt qu'une : en plein écran, une
+   * barre claire au-dessus d'une interface sombre se voit tout de suite.
+   */
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f4f3f7' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0a12' },
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

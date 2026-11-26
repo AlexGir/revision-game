@@ -21,7 +21,8 @@
     "e2e": "playwright test",
     "e2e:install": "playwright install --with-deps chromium",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,yml,yaml,css}\"",
-    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,md,yml,yaml,css}\""
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,md,yml,yaml,css}\"",
+    "icons:capture": "node --experimental-strip-types scripts/capture-icons.mts"
   },
   "dependencies": {
     "idb": "^8.0.0",
