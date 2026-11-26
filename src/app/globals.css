@@ -231,6 +231,23 @@
     letter-spacing: var(--display-tracking-sm);
   }
 
+  /*
+   * Indication réservée aux appareils tactiles, par exemple « glisse à droite
+   * pour vrai ». Sur un portable avec une souris, c'est une consigne qui ne
+   * correspond à rien. Le test porte sur le pointeur, pas sur la largeur de
+   * l'écran : une tablette large est tactile, une petite fenêtre de bureau ne
+   * l'est pas.
+   */
+  .touch-only {
+    display: none;
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    .touch-only {
+      display: block;
+    }
+  }
+
   /* Chiffre éditorial : progression, XP, score, série. */
   .numeral {
     font-family: var(--font-mono);

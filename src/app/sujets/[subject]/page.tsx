@@ -1,27 +1,49 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { subjects } from '@/content/catalog';
+import { staticContentRepository } from '@/storage/content-repository';
+import { MODES } from '@/lib/modes';
 import { Badge } from '@/components/ui/badge';
 import { Container } from '@/components/ui/container';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 
 /**
- * Écran 2 : détail d'un sujet.
+ * Écran 2 : choix du mode de révision.
  *
- * État de la phase 2 : la page existe, elle lit le catalogue et affiche les
- * chapitres. Le choix du mode (quiz, vrai ou faux) et le lancement d'une
- * session arrivent en phase 3, avec les écrans de question et de correction.
+ * Composant serveur : le catalogue est statique. Le dépôt de contenu est
+ * importé directement plutôt que par `@/storage`, qui tirerait l'adaptateur
+ * IndexedDB dans un rendu serveur qui n'en a aucun usage.
+ *
+ * Un mode sans question est affiché désactivé plutôt que masqué : une option
+ * qui disparaît sans explication laisse croire à un bug, alors qu'un chapitre
+ * manquant est juste un contenu à écrire.
  */
 
 export function generateStaticParams() {
   return subjects.map((subject) => ({ subject: subject.id }));
 }
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ subject: string }>;
+}): Promise<Metadata> {
+  const { subject: subjectId } = await params;
+  const subject = subjects.find((candidate) => candidate.id === subjectId);
+  return { title: subject?.name ?? 'Sujet' };
+}
+
 export default async function SubjectPage({ params }: { params: Promise<{ subject: string }> }) {
   const { subject: subjectId } = await params;
   const subject = subjects.find((candidate) => candidate.id === subjectId);
   if (!subject) notFound();
+
+  const modes = MODES.map((mode) => ({
+    ...mode,
+    count: staticContentRepository.listQuestions(subject.id, { formats: [mode.format] }).length,
+  }));
 
   return (
     <>
@@ -38,9 +60,53 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
           </Container>
         </section>
 
-        <section className="rule-strong py-10">
+        <section aria-labelledby="modes-title" className="rule-strong py-10 sm:py-14">
           <Container>
-            <h2 className="eyebrow text-muted">Chapitres</h2>
+            <h2 id="modes-title" className="eyebrow text-muted">
+              Mode de révision
+            </h2>
+
+            <ul className="stagger mt-6 grid gap-4 sm:grid-cols-2">
+              {modes.map((mode) => (
+                <li key={mode.slug} className="animate-fade-up">
+                  {mode.count > 0 ? (
+                    <Link
+                      href={`/sujets/${subject.id}/${mode.slug}`}
+                      className="group flex h-full flex-col border-2 border-border px-5 py-6 transition-colors hover:border-rule hover:bg-surface"
+                    >
+                      <span className="display-sm font-display">{mode.label}</span>
+                      <span className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+                        {mode.description}
+                      </span>
+                      <span className="mt-5 flex items-center justify-between">
+                        <Badge>{`${mode.count} questions`}</Badge>
+                        <span
+                          aria-hidden="true"
+                          className="text-accent-text transition-transform duration-300 group-hover:translate-x-1.5 dark:text-accent"
+                        >
+                          →
+                        </span>
+                      </span>
+                    </Link>
+                  ) : (
+                    <div className="flex h-full flex-col border-2 border-dashed border-border px-5 py-6 opacity-60">
+                      <span className="display-sm font-display">{mode.label}</span>
+                      <span className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+                        Pas encore de question dans ce format pour ce sujet.
+                      </span>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+
+        <section aria-labelledby="chapters-title" className="rule-strong py-10">
+          <Container>
+            <h2 id="chapters-title" className="eyebrow text-muted">
+              Chapitres
+            </h2>
             <ul className="mt-6">
               {subject.chapters.map((chapter) => (
                 <li

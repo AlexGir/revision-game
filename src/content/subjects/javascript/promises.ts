@@ -98,7 +98,7 @@ export const promises: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Le code synchrone passe d'abord : `1` puis `4`. Ensuite la pile se vide, et le moteur traite la file des *microtâches* (les callbacks de promesses) avant celle des *macrotâches* (`setTimeout`). Donc `3`, puis `2`.",
+          text: "Le code synchrone passe d'abord : `1` puis `4`. Ensuite la pile se vide, et le moteur traite la file des « microtâches » (les callbacks de promesses) avant celle des « macrotâches » (`setTimeout`). Donc `3`, puis `2`.",
         },
         {
           type: 'list',
@@ -149,7 +149,7 @@ export const promises: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Une chaîne de promesses propage les rejets vers l'aval : un `throw` dans un `.then` produit une promesse rejetée, que le `.catch` suivant attrape. En revanche, un `.catch` placé *avant* ne verra rien.",
+          text: "Une chaîne de promesses propage les rejets vers l'aval : un `throw` dans un `.then` produit une promesse rejetée, que le `.catch` suivant attrape. En revanche, un `.catch` placé « avant » ne verra rien.",
         },
         {
           type: 'code',
@@ -245,7 +245,7 @@ export const promises: Chapter = {
         {
           type: 'callout',
           variant: 'warning',
-          text: "La course ne *annule* rien : la requête initiale continue en arrière-plan. Pour vraiment l'interrompre, il faut un `AbortController` passé à `fetch`.",
+          text: "La course n'annule rien : la requête initiale continue en arrière-plan. Pour vraiment l'interrompre, il faut un `AbortController` passé à `fetch`.",
         },
       ],
       tags: ['promesses'],

@@ -106,6 +106,39 @@ lisible sans CSS.
 À réexaminer si les extraits s'allongent : la bonne réponse serait alors Shiki au rendu
 serveur, qui n'envoie aucun JavaScript au client, pas une bibliothèque de coloration cliente.
 
+## 2026-11-26 — Répondre vaut valider, sans étape de confirmation
+
+Dans les deux modes, choisir une réponse la soumet. Pas de bouton « valider » : il doublerait
+chaque question d'un geste pour un gain nul, puisqu'il n'y a rien à composer avant d'envoyer.
+Le verrou est posé à deux endroits, dans le réducteur (une deuxième action `answer` est
+ignorée) et dans l'interface (les boutons passent en `disabled`), pour qu'un double clic ou un
+swipe suivi d'un clic ne puissent pas compter deux fois.
+
+Conséquence assumée : on ne peut pas changer d'avis. C'est voulu dans un outil de révision,
+où le but est de mesurer ce qu'on sait, pas d'optimiser un score.
+
+## 2026-11-26 — Swipe écrit à la main, en doublure des boutons
+
+Les Pointer Events couvrent souris, tactile et stylet avec une seule API, pour une quarantaine
+de lignes : une bibliothèque de swipe serait une dépendance pour moins que ça. Deux garde-fous
+qui font toute la différence à l'usage : `touch-action: pan-y` laisse passer le défilement
+vertical, et le geste n'est reconnu comme horizontal que si le déplacement en x dépasse celui
+en y, pour qu'un scroll oblique ne valide pas une réponse.
+
+Les boutons Vrai et Faux restent affichés en permanence, et l'indication de glissement n'est
+visible que sur un pointeur grossier (`@media (hover: none) and (pointer: coarse)`) : sur un
+portable avec souris, c'est une consigne qui ne correspond à rien.
+
+## 2026-11-26 — Le résumé s'affiche avant la fin de l'écriture
+
+L'écran de fin apparaît dès la dernière question passée, et le bloc d'XP se remplit quand la
+clôture est écrite. Bloquer l'affichage sur une écriture locale de quelques millisecondes
+n'apporterait rien, et si elle échoue le résumé reste juste : seule la progression est perdue,
+et l'écran le dit.
+
+À retenir pour les tests : attendre « Session terminée » ne garantit pas que la base est
+écrite. Le test e2e attend le bloc d'XP, qui lui en dépend.
+
 ## 2026-11-26 — Contenus d'amorçage à relire
 
 Les deux sujets livrés en phase 2 (JavaScript, 16 questions ; Espagnol, 6 questions) existent

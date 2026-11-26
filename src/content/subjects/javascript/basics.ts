@@ -125,11 +125,11 @@ export const basics: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Les déclarations `let` et `const` sont bien hissées en haut de leur bloc, mais elles ne sont pas initialisées : entre le début du bloc et la ligne de déclaration, la variable existe sans être accessible. C'est la *temporal dead zone*, et y accéder lève une `ReferenceError`.",
+          text: "Les déclarations `let` et `const` sont bien hissées en haut de leur bloc, mais elles ne sont pas initialisées : entre le début du bloc et la ligne de déclaration, la variable existe sans être accessible. C'est la « temporal dead zone », et y accéder lève une `ReferenceError`.",
         },
         {
           type: 'paragraph',
-          text: 'Avec `var`, le même code afficherait `undefined` : la déclaration est hissée *et* initialisée à `undefined`.',
+          text: 'Avec `var`, le même code afficherait `undefined` : la déclaration est hissée et initialisée à `undefined`.',
         },
         {
           type: 'callout',
@@ -149,7 +149,7 @@ export const basics: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "`NaN` signifie *Not a Number*, mais c'est une valeur du type `number` définie par la norme IEEE 754 : elle représente le résultat d'une opération numérique qui n'a pas de réponse numérique.",
+          text: "`NaN` signifie « Not a Number », mais c'est une valeur du type `number` définie par la norme IEEE 754 : elle représente le résultat d'une opération numérique qui n'a pas de réponse numérique.",
         },
         {
           type: 'code',

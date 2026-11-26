@@ -58,7 +58,7 @@ export const vocabulary: Chapter = {
         {
           type: 'callout',
           variant: 'mistake',
-          text: "C'est l'un des faux amis les plus coûteux de l'espagnol, et il circule aussi en anglais (*embarrassed*), ce qui le rend doublement piégeux.",
+          text: "C'est l'un des faux amis les plus coûteux de l'espagnol, et il circule aussi en anglais (« embarrassed »), ce qui le rend doublement piégeux.",
         },
       ],
       tags: ['faux-amis'],
@@ -114,7 +114,7 @@ export const vocabulary: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: '« Actualmente » veut bien dire « actuellement, en ce moment ». Le faux ami est du côté anglais : *actually* signifie « en réalité », et se dit « en realidad » en espagnol.',
+          text: '« Actualmente » veut bien dire « actuellement, en ce moment ». Le faux ami est du côté anglais : « actually » signifie « en réalité », et se dit « en realidad » en espagnol.',
         },
       ],
       tags: ['faux-amis'],

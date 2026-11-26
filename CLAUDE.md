@@ -112,6 +112,10 @@ entre deux runtimes. Quatre couches, dépendances à sens unique.
 - **Zod est la source de vérité des contenus**, et les types en sont inférés. La validation
   tourne dans les tests (`src/content/catalog.test.ts`), pas au runtime : les contenus sont
   compilés, donc une structure invalide est une erreur de CI.
+- **Pas de Markdown dans les contenus.** La seule syntaxe en ligne rendue est le backtick,
+  transformé en `<code>` par `RichText`. Des astérisques pour mettre en valeur s'afficheraient
+  littéralement : pour une mise en valeur, employer les guillemets français, et pour une
+  structure, un bloc de contenu dédié.
 - **Tests co-localisés** (`*.test.ts` à côté du code). Les règles métier se testent sans DOM,
   avec `src/storage/memory` branché sur les mêmes ports que l'adaptateur IndexedDB.
 - **Nommage** : fichiers en kebab-case, composants en PascalCase, un dossier par domaine.
@@ -166,9 +170,11 @@ Repris de `portfolio-platform`, sans modification des valeurs : voir `src/app/gl
 - [x] Phase 1 — audit du projet de référence, architecture validée
 - [x] Phase 2 — fondations : tooling, design system, modèles, moteur, dépôts, validation des
       contenus, deux sujets d'amorçage (JavaScript, Espagnol)
-- [ ] Phase 3 — écrans : choix du mode, question, correction, fin de session, persistance
-- [ ] Phase 4 — gamification : XP, niveaux, série, succès, statistiques (règles déjà écrites et
-      testées, il reste à les brancher sur l'interface)
+- [x] Phase 3 — écrans : choix du mode, question, correction, fin de session, persistance réelle
+      dans IndexedDB, swipe en vrai ou faux
+- [ ] Phase 4 — gamification visible hors session : progression sur les cartes de sujet, page
+      de statistiques, série affichée en permanence, liste des succès (les règles sont écrites
+      et testées, et l'écran de fin les montre déjà)
 - [ ] Phase 5 — finitions : responsive, animations, accessibilité, cas limites, e2e
 
 Décisions détaillées : [`docs/decisions.md`](docs/decisions.md).
