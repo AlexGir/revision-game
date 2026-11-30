@@ -14,6 +14,7 @@ export const basics: Chapter = {
   questions: [
     {
       id: 'js.basics.001',
+      concept: 'js.types',
       format: 'multiple-choice',
       difficulty: 'beginner',
       revision: 1,
@@ -45,6 +46,7 @@ export const basics: Chapter = {
     },
     {
       id: 'js.basics.002',
+      concept: 'js.equality',
       format: 'multiple-choice',
       difficulty: 'beginner',
       revision: 1,
@@ -79,6 +81,7 @@ export const basics: Chapter = {
     },
     {
       id: 'js.basics.003',
+      concept: 'js.scope',
       format: 'true-false',
       difficulty: 'beginner',
       revision: 1,
@@ -104,6 +107,7 @@ export const basics: Chapter = {
     },
     {
       id: 'js.basics.004',
+      concept: 'js.scope',
       format: 'multiple-choice',
       difficulty: 'intermediate',
       revision: 1,
@@ -141,6 +145,7 @@ export const basics: Chapter = {
     },
     {
       id: 'js.basics.005',
+      concept: 'js.types',
       format: 'true-false',
       difficulty: 'beginner',
       revision: 1,
@@ -166,6 +171,7 @@ export const basics: Chapter = {
     },
     {
       id: 'js.basics.006',
+      concept: 'js.arrays',
       format: 'multiple-choice',
       difficulty: 'beginner',
       revision: 1,
@@ -197,6 +203,7 @@ export const basics: Chapter = {
     },
     {
       id: 'js.basics.007',
+      concept: 'js.this',
       format: 'true-false',
       difficulty: 'intermediate',
       revision: 1,
@@ -222,6 +229,7 @@ export const basics: Chapter = {
     },
     {
       id: 'js.basics.008',
+      concept: 'js.numbers',
       format: 'multiple-choice',
       difficulty: 'intermediate',
       revision: 1,

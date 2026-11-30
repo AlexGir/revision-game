@@ -16,6 +16,7 @@ export function mcQuestion(
 ): MultipleChoiceQuestion {
   return {
     id,
+    concept: 'test.concept',
     format: 'multiple-choice',
     difficulty: 'beginner',
     revision: 1,
@@ -38,6 +39,7 @@ export function tfQuestion(
 ): TrueFalseQuestion {
   return {
     id,
+    concept: 'test.concept',
     format: 'true-false',
     difficulty: 'beginner',
     revision: 1,

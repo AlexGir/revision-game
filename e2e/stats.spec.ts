@@ -60,6 +60,7 @@ test("l'accueil montre le niveau et la progression par sujet", async ({ page }) 
   await expect(page.getByText(/XP au total/)).toBeVisible();
   await expect(page.getByText(/réussies ·/).first()).toBeVisible();
 
-  // Un sujet jamais ouvert le dit, au lieu d'afficher une barre vide.
-  await expect(page.getByText('Jamais révisé')).toBeVisible();
+  // Un sujet jamais ouvert le dit, au lieu d'afficher une barre vide. Il y en
+  // a plusieurs au catalogue, d'où le premier.
+  await expect(page.getByText('Jamais révisé').first()).toBeVisible();
 });

@@ -119,6 +119,14 @@ entre deux runtimes. Quatre couches, dépendances à sens unique.
 - **Chaque écran a un `h1`** : l'énoncé pendant une session, le score sur l'écran de fin. Un
   geste tactile et un raccourci clavier doublent toujours une commande visible, et leur
   indication n'apparaît que sur le type de pointeur concerné (`.touch-only`, `.pointer-only`).
+- **Chaque question déclare une `concept`**, choisie dans le registre `Subject.concepts`. Une
+  notion porte volontairement **plusieurs questions**, posées autrement et sur un autre code :
+  c'est le fait de retomber sur un même piège sans reconnaître l'énoncé qui distingue une
+  réponse apprise par cœur d'une notion comprise. Le test du catalogue refuse une notion
+  inconnue, une notion sans question, et deux questions au même énoncé.
+- **Les apostrophes sont des apostrophes.** Une chaîne française qui en contient s'écrit entre
+  guillemets doubles (`"l'objet"`), jamais avec un souligné de remplacement : ce texte est lu
+  par l'utilisateur.
 - **Pas de Markdown dans les contenus.** La seule syntaxe en ligne rendue est le backtick,
   transformé en `<code>` par `RichText`. Des astérisques pour mettre en valeur s'afficheraient
   littéralement : pour une mise en valeur, employer les guillemets français, et pour une

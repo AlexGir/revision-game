@@ -8,6 +8,7 @@ export const promises: Chapter = {
   questions: [
     {
       id: 'js.promises.001',
+      concept: 'js.promise-combinators',
       format: 'multiple-choice',
       difficulty: 'intermediate',
       revision: 1,
@@ -52,6 +53,7 @@ export const promises: Chapter = {
     },
     {
       id: 'js.promises.002',
+      concept: 'js.async-sequencing',
       format: 'true-false',
       difficulty: 'intermediate',
       revision: 1,
@@ -77,6 +79,7 @@ export const promises: Chapter = {
     },
     {
       id: 'js.promises.003',
+      concept: 'js.microtasks',
       format: 'multiple-choice',
       difficulty: 'advanced',
       revision: 1,
@@ -119,6 +122,7 @@ export const promises: Chapter = {
     },
     {
       id: 'js.promises.004',
+      concept: 'js.promise-combinators',
       format: 'true-false',
       difficulty: 'beginner',
       revision: 1,
@@ -140,6 +144,7 @@ export const promises: Chapter = {
     },
     {
       id: 'js.promises.005',
+      concept: 'js.promise-errors',
       format: 'true-false',
       difficulty: 'intermediate',
       revision: 1,
@@ -166,6 +171,7 @@ export const promises: Chapter = {
     },
     {
       id: 'js.promises.006',
+      concept: 'js.async-return',
       format: 'multiple-choice',
       difficulty: 'intermediate',
       revision: 1,
@@ -196,6 +202,7 @@ export const promises: Chapter = {
     },
     {
       id: 'js.promises.007',
+      concept: 'js.microtasks',
       format: 'true-false',
       difficulty: 'advanced',
       revision: 1,
@@ -221,6 +228,7 @@ export const promises: Chapter = {
     },
     {
       id: 'js.promises.008',
+      concept: 'js.cancellation',
       format: 'multiple-choice',
       difficulty: 'advanced',
       revision: 1,

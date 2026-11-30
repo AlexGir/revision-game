@@ -3,6 +3,7 @@ import type {
   calloutBlockSchema,
   chapterSchema,
   choiceSchema,
+  conceptSchema,
   codeBlockSchema,
   contentBlockSchema,
   difficultySchema,
@@ -45,6 +46,7 @@ export type Question = z.infer<typeof questionSchema>;
 /** Discriminant des questions : 'multiple-choice' ou 'true-false'. */
 export type QuestionFormat = Question['format'];
 
+export type Concept = z.infer<typeof conceptSchema>;
 export type Chapter = z.infer<typeof chapterSchema>;
 export type Subject = z.infer<typeof subjectSchema>;
 
@@ -53,4 +55,6 @@ export interface QuestionFilter {
   chapterIds?: string[];
   difficulties?: Difficulty[];
   formats?: QuestionFormat[];
+  /** Notions à réviser, pour une session ciblée sur des lacunes. */
+  concepts?: string[];
 }

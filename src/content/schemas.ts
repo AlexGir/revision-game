@@ -129,6 +129,20 @@ export const choiceSchema = z.object({
 const questionBaseSchema = z.object({
   /** Convention : sujet.chapitre.numéro, vérifiée par les tests. */
   id: idSchema,
+  /**
+   * Notion révisée par la question, déclarée dans `Subject.concepts`.
+   *
+   * Plusieurs questions partagent volontairement la même notion, posées
+   * autrement et sur un autre code : retomber sur un même piège dans un
+   * habillage différent est ce qui distingue une réponse apprise par cœur
+   * d'une notion comprise. Le champ existe pour que l'historique sache
+   * lesquelles sont liées, et c'est ce qui permettra plus tard de dire
+   * « cette notion-là te résiste » plutôt que « cette question-là ».
+   *
+   * Un registre plutôt qu'une chaîne libre : une faute de frappe créerait
+   * silencieusement une notion jumelle, et le test du catalogue l'attrape.
+   */
+  concept: idSchema,
   difficulty: difficultySchema,
   /**
    * À incrémenter quand le SENS de la question change (énoncé, bonne réponse),
@@ -180,6 +194,14 @@ export const questionSchema = z.union([multipleChoiceQuestionSchema, trueFalseQu
  * ---------------------------------------------------------------------------
  */
 
+/** Une notion révisable, à laquelle plusieurs questions peuvent se rattacher. */
+export const conceptSchema = z.object({
+  /** Convention : `<préfixe du sujet>.<notion>`, vérifiée par les tests. */
+  id: idSchema,
+  /** Libellé affichable, par exemple « Boucle d'événements ». */
+  name: nonEmpty,
+});
+
 export const chapterSchema = z.object({
   id: idSchema,
   name: nonEmpty,
@@ -203,6 +225,13 @@ export const subjectSchema = z.object({
   ink: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
   /** Version du contenu du sujet, incrémentée à chaque ajout de questions. */
   version: z.number().int().positive(),
+  /**
+   * Registre des notions du sujet. Toute question doit référencer une entrée
+   * d'ici, et toute entrée doit être utilisée : le test du catalogue vérifie
+   * les deux sens, ce qui empêche aussi bien la faute de frappe que la notion
+   * oubliée après la suppression de ses questions.
+   */
+  concepts: z.array(conceptSchema).min(1),
   chapters: z.array(chapterSchema).min(1),
 });
 

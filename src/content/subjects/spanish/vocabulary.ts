@@ -14,6 +14,7 @@ export const vocabulary: Chapter = {
   questions: [
     {
       id: 'es.vocabulary.001',
+      concept: 'es.ser-estar',
       format: 'multiple-choice',
       difficulty: 'beginner',
       revision: 1,
@@ -45,6 +46,7 @@ export const vocabulary: Chapter = {
     },
     {
       id: 'es.vocabulary.002',
+      concept: 'es.false-friends',
       format: 'true-false',
       difficulty: 'beginner',
       revision: 1,
@@ -65,6 +67,7 @@ export const vocabulary: Chapter = {
     },
     {
       id: 'es.vocabulary.003',
+      concept: 'es.gender',
       format: 'true-false',
       difficulty: 'intermediate',
       revision: 1,
@@ -85,6 +88,7 @@ export const vocabulary: Chapter = {
     },
     {
       id: 'es.vocabulary.004',
+      concept: 'es.ser-estar',
       format: 'multiple-choice',
       difficulty: 'beginner',
       revision: 1,
@@ -106,6 +110,7 @@ export const vocabulary: Chapter = {
     },
     {
       id: 'es.vocabulary.005',
+      concept: 'es.false-friends',
       format: 'true-false',
       difficulty: 'intermediate',
       revision: 1,
@@ -121,6 +126,7 @@ export const vocabulary: Chapter = {
     },
     {
       id: 'es.vocabulary.006',
+      concept: 'es.haber',
       format: 'multiple-choice',
       difficulty: 'beginner',
       revision: 1,

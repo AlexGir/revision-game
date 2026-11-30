@@ -44,7 +44,12 @@ describe('catalogue', () => {
     // La convention rend un identifiant lisible dans l'historique et dans un
     // export de données, et elle évite qu'une question change de sujet par
     // copier-coller sans que personne le voie.
-    const subjectPrefix: Record<string, string> = { javascript: 'js', spanish: 'es' };
+    const subjectPrefix: Record<string, string> = {
+      javascript: 'js',
+      spanish: 'es',
+      nodejs: 'node',
+      express: 'express',
+    };
     for (const subject of subjects) {
       const prefix = subjectPrefix[subject.id] ?? subject.id;
       for (const chapter of subject.chapters) {
@@ -68,6 +73,77 @@ describe('catalogue', () => {
           );
           expect(matching, `question ${question.id}`).toHaveLength(1);
         }
+      }
+    }
+  });
+
+  it('rattache chaque question à une notion déclarée par son sujet', () => {
+    for (const subject of subjects) {
+      const declared = new Set(subject.concepts.map((concept) => concept.id));
+      for (const chapter of subject.chapters) {
+        for (const question of chapter.questions) {
+          expect(
+            declared.has(question.concept),
+            `${question.id} référence la notion inconnue ${question.concept}`,
+          ).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("n'a pas de notion déclarée sans question, ni de doublon", () => {
+    for (const subject of subjects) {
+      const ids = subject.concepts.map((concept) => concept.id);
+      expect(new Set(ids).size, `sujet ${subject.id}`).toBe(ids.length);
+
+      const used = new Set(
+        subject.chapters.flatMap((chapter) =>
+          chapter.questions.map((question) => question.concept),
+        ),
+      );
+      const orphans = ids.filter((id) => !used.has(id));
+      expect(orphans, `notions sans question dans ${subject.id}`).toEqual([]);
+    }
+  });
+
+  it('préfixe les notions comme les identifiants de question', () => {
+    // Même convention que les questions : la notion dit à quel sujet elle
+    // appartient, ce qui garde les identifiants lisibles dans un export.
+    const subjectPrefix: Record<string, string> = {
+      javascript: 'js',
+      spanish: 'es',
+      nodejs: 'node',
+      express: 'express',
+    };
+    for (const subject of subjects) {
+      const prefix = subjectPrefix[subject.id] ?? subject.id;
+      for (const concept of subject.concepts) {
+        expect(concept.id, `notion ${concept.id}`).toMatch(new RegExp(`^${prefix}\\.`));
+      }
+    }
+  });
+
+  it('varie les formulations des notions les plus travaillées', () => {
+    // Une notion posée plusieurs fois doit l'être avec des énoncés distincts :
+    // deux questions identiques à un mot près apprendraient la réponse, pas
+    // la notion. Le test compare les énoncés et les extraits de code.
+    for (const subject of subjects) {
+      const byConcept = new Map<string, { id: string; signature: string }[]>();
+
+      for (const chapter of subject.chapters) {
+        for (const question of chapter.questions) {
+          const code = (question.context ?? [])
+            .map((block) => (block.type === 'code' ? block.code : ''))
+            .join('|');
+          const entries = byConcept.get(question.concept) ?? [];
+          entries.push({ id: question.id, signature: `${question.prompt}::${code}` });
+          byConcept.set(question.concept, entries);
+        }
+      }
+
+      for (const [concept, entries] of byConcept) {
+        const signatures = new Set(entries.map((entry) => entry.signature));
+        expect(signatures.size, `énoncés dupliqués pour ${concept}`).toBe(entries.length);
       }
     }
   });

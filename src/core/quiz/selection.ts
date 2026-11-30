@@ -17,13 +17,15 @@ export interface SelectionOptions {
   formats?: QuestionFormat[];
   chapterIds?: string[];
   difficulties?: Difficulty[];
+  /** Notions à réviser : c'est par là qu'une session ciblée passera. */
+  concepts?: string[];
   /** Généralement `Math.random`. Injecté pour les tests. */
   random?: () => number;
 }
 
 export function filterQuestions(
   pool: QuestionRef[],
-  options: Pick<SelectionOptions, 'formats' | 'chapterIds' | 'difficulties'>,
+  options: Pick<SelectionOptions, 'formats' | 'chapterIds' | 'difficulties' | 'concepts'>,
 ): QuestionRef[] {
   return pool.filter((ref) => {
     if (options.formats && !options.formats.includes(ref.question.format)) return false;
@@ -31,6 +33,7 @@ export function filterQuestions(
     if (options.difficulties && !options.difficulties.includes(ref.question.difficulty)) {
       return false;
     }
+    if (options.concepts && !options.concepts.includes(ref.question.concept)) return false;
     return true;
   });
 }

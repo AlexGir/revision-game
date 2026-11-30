@@ -8,6 +8,12 @@ export const spanish: Subject = {
   category: 'languages',
   monogram: 'ES',
   ink: 2,
-  version: 1,
+  version: 2,
+  concepts: [
+    { id: 'es.ser-estar', name: 'Ser ou estar' },
+    { id: 'es.false-friends', name: 'Faux amis' },
+    { id: 'es.gender', name: 'Genre des noms' },
+    { id: 'es.haber', name: 'Haber impersonnel' },
+  ],
   chapters: [vocabulary],
 };
