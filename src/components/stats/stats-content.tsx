@@ -10,6 +10,7 @@ import { DataBackup } from './data-backup';
 import { SessionHistory } from './session-history';
 import { StatTiles } from './stat-tiles';
 import { SubjectBreakdown } from './subject-breakdown';
+import { WeakConcepts } from './weak-concepts';
 
 /**
  * La page de statistiques.
@@ -86,6 +87,17 @@ export function StatsContent() {
               </h2>
               <div className="mt-6">
                 <SubjectBreakdown snapshot={snapshot} subjects={subjects} />
+              </div>
+            </Container>
+          </section>
+
+          <section aria-labelledby="weak-title" className="rule-strong py-10 sm:py-14">
+            <Container>
+              <h2 id="weak-title" className="eyebrow text-muted">
+                À revoir
+              </h2>
+              <div className="mt-6">
+                <WeakConcepts />
               </div>
             </Container>
           </section>

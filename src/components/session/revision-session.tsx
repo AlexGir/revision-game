@@ -28,12 +28,17 @@ export function RevisionSession({
   subjectId,
   subjectName,
   mode,
+  concepts,
 }: {
   subjectId: string;
   subjectName: string;
   mode: RevisionMode;
+  /** Notions auxquelles se limiter, pour une session ciblée. */
+  concepts?: string[];
 }) {
-  const session = useRevisionSession({ subjectId, mode });
+  const session = useRevisionSession(
+    concepts ? { subjectId, mode, concepts } : { subjectId, mode },
+  );
   const { state, entry } = session;
 
   useAnswerShortcuts({

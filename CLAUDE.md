@@ -199,6 +199,9 @@ Repris de `portfolio-platform`, sans modification des valeurs : voir `src/app/gl
 
 - [x] Mise en ligne — `infra/` (image Docker, Compose, étiquettes Traefik) et déploiement
       automatique par la CI sur `revisions.alexandregiraud.tech`
+- [x] Session ciblée sur les lacunes — notions fragiles (moins de 70 % sur au moins deux
+      réponses), proposées sur la page du sujet et listées dans les statistiques, mode
+      `review` sur `/sujets/<sujet>/lacunes`
 - [x] Installation sur l'écran d'accueil — manifeste, icônes rendues par
       `pnpm icons:capture`, couleur d'habillage déclinée en clair et en sombre. Pas de
       service worker tant qu'un besoin hors ligne n'est pas exprimé.

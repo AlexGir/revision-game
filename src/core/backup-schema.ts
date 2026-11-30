@@ -36,7 +36,7 @@ export const sessionRecordSchema = z.object({
   id: z.string().min(1),
   profileId: z.string().min(1),
   subjectId: z.string().min(1),
-  mode: z.enum(['quiz', 'true-false']),
+  mode: z.enum(['quiz', 'true-false', 'review']),
   startedAt: isoDate,
   endedAt: isoDate,
   questionIds: z.array(z.string().min(1)),

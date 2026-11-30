@@ -43,6 +43,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       profileId: LOCAL_PROFILE_ID,
       today: localDay(new Date()),
       questionCountBySubject: content.questionCountBySubject(),
+      conceptOf: (questionId) => content.getQuestion(questionId)?.concept,
     })
       .then((result) => {
         if (cancelled) return;

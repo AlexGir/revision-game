@@ -2,7 +2,7 @@
 
 import { subjects } from '@/content/catalog';
 import type { SessionRecord } from '@/core/types';
-import { MODES } from '@/lib/modes';
+import { MODE_LABELS } from '@/lib/modes';
 import { formatDayTime } from '@/lib/format';
 
 /**
@@ -36,7 +36,6 @@ export function SessionHistory({ sessions }: { sessions: SessionRecord[] }) {
         <tbody>
           {sessions.map((session) => {
             const subject = subjects.find((candidate) => candidate.id === session.subjectId);
-            const mode = MODES.find((candidate) => candidate.mode === session.mode);
 
             return (
               <tr key={session.id} className="border-b border-border last:border-b-0">
@@ -47,7 +46,7 @@ export function SessionHistory({ sessions }: { sessions: SessionRecord[] }) {
                   {subject?.name ?? session.subjectId}
                 </td>
                 <td data-label="Mode" className="py-2.5 pr-4 align-top">
-                  {mode?.label ?? session.mode}
+                  {MODE_LABELS[session.mode] ?? session.mode}
                 </td>
                 <td data-label="Score" className="numeral py-2.5 pr-4 align-top">
                   {session.correctCount} / {session.totalCount}

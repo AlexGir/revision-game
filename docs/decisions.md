@@ -227,6 +227,34 @@ l'arbre dans les deux cas, ce qui lui conserve son état.
 - **Les écritures de fin de session ne sont pas atomiques entre les magasins** (voir plus
   haut) : les réponses passent en premier.
 
+## 2026-11-30 — La session ciblée se juge sur les notions, pas sur les questions
+
+Une notion est fragile quand elle a reçu **au moins deux réponses** et que **moins de 70 %**
+sont justes. Deux garde-fous plutôt qu'un seuil sec : une erreur isolée peut être une faute
+d'inattention, et juger sur une seule réponse ferait remonter n'importe quoi. Le classement
+prend d'abord le taux le plus bas, puis la notion la plus travaillée.
+
+Le jugement porte sur la notion et non sur la question, parce que c'est tout l'intérêt d'avoir
+plusieurs questions par notion : rater deux fois le même piège sous deux habillages différents
+veut dire quelque chose, rater deux fois la même question peut vouloir dire qu'on ne l'a pas
+lue.
+
+**`review` est un troisième mode de révision**, pas un troisième format : il ne filtre pas sur
+le format, puisqu'il s'agit de reprendre une notion sous toutes les formes où elle a été
+posée. Il ne figure pas parmi les cartes de l'écran 2, parce qu'on n'y entre pas par choix mais
+parce que des notions sont fragiles ; son adresse est `/sujets/<sujet>/lacunes`.
+
+**La session reste dans un sujet.** Une session inter-sujets demanderait de changer
+`SessionRecord.subjectId`, donc l'historique et les statistiques par sujet, pour un gain
+discutable : réviser du Node et de l'espagnol dans la même session n'a pas de sens pédagogique.
+La page de statistiques liste en revanche les notions fragiles **tous sujets confondus**, et
+chacune mène à la session de son sujet.
+
+**La proposition se cache quand elle est vide.** Un bouton « révise tes lacunes » affiché en
+permanence, et sans contenu une fois sur deux, cesse d'être lu. Elle nomme aussi les notions
+concernées : une proposition qui dit ce qu'elle contient s'accepte ou se refuse en connaissance
+de cause.
+
 ## 2026-11-30 — Le build passe à Turbopack
 
 Mesuré sur le même commit, avec 150 questions au catalogue :

@@ -34,10 +34,24 @@ export const MODES: ModeMeta[] = [
   },
 ];
 
+/**
+ * Le mode ciblé n'est pas une carte de l'écran 2 : on n'y entre pas par choix
+ * mais parce que des notions sont fragiles. Il a donc un libellé et une
+ * adresse, sans figurer dans `MODES`.
+ */
+export const REVIEW_SLUG = 'lacunes';
+
+export const MODE_LABELS: Record<RevisionMode, string> = {
+  quiz: 'Quiz',
+  'true-false': 'Vrai ou faux',
+  review: 'Lacunes',
+};
+
 export function modeFromSlug(slug: string): ModeMeta | undefined {
   return MODES.find((mode) => mode.slug === slug);
 }
 
 export function slugForMode(mode: RevisionMode): string {
+  if (mode === 'review') return REVIEW_SLUG;
   return MODES.find((candidate) => candidate.mode === mode)?.slug ?? 'quiz';
 }

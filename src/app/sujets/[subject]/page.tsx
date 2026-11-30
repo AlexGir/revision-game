@@ -8,6 +8,8 @@ import { Badge } from '@/components/ui/badge';
 import { Container } from '@/components/ui/container';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
+import { ProgressProvider } from '@/features/progress-context';
+import { ReviewCallout } from '@/components/subject/review-callout';
 import { SessionLengthPicker } from '@/components/subject/session-length-picker';
 
 /**
@@ -100,6 +102,15 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
                 </li>
               ))}
             </ul>
+
+            {/*
+              L'îlot client : les lacunes dépendent de l'historique, qui vit
+              dans le navigateur. Il ne rend rien tant qu'il n'y a rien à
+              revoir.
+            */}
+            <ProgressProvider>
+              <ReviewCallout subjectId={subject.id} />
+            </ProgressProvider>
 
             <div className="mt-10">
               <SessionLengthPicker />

@@ -1,13 +1,9 @@
 import Link from 'next/link';
 import type { RevisionMode } from '@/core/types';
+import { MODE_LABELS } from '@/lib/modes';
 import { Badge } from '@/components/ui/badge';
 import { Container } from '@/components/ui/container';
 import { ProgressBar } from '@/components/ui/progress-bar';
-
-const MODE_LABELS: Record<RevisionMode, string> = {
-  quiz: 'Quiz',
-  'true-false': 'Vrai ou faux',
-};
 
 /**
  * Bandeau de session : où j'en suis, et comment sortir.

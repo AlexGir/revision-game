@@ -79,7 +79,7 @@ test('un export se relit dans un navigateur vierge', async ({ page, browser }) =
 
   await expect(other.getByText(/Sauvegarde restaurée/)).toBeVisible();
   await expect(other.getByText('Questions traitées')).toBeVisible();
-  await expect(other.getByRole('link', { name: /Espagnol/ })).toBeVisible();
+  await expect(other.getByRole('link', { name: /^Espagnol/ })).toBeVisible();
 
   await fresh.close();
 });

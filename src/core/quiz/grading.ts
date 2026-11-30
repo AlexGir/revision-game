@@ -1,4 +1,5 @@
 import type { Question, QuestionFormat } from '@/content/types';
+import type { RevisionMode } from '../types';
 
 /**
  * Correction d'une réponse. Le `switch` sur le discriminant est exhaustif et
@@ -60,7 +61,23 @@ export function grade(question: Question, answer: Answer): GradeResult {
   }
 }
 
-/** Formats de questions posées par un mode de révision. */
-export function formatsForMode(mode: 'quiz' | 'true-false'): QuestionFormat[] {
-  return mode === 'quiz' ? ['multiple-choice'] : ['true-false'];
+/**
+ * Formats de questions posées par un mode de révision.
+ *
+ * `undefined` signifie « tous les formats » : c'est ce qu'attend
+ * `selectQuestions`, qui ne filtre pas si on ne lui donne pas de liste.
+ */
+export function formatsForMode(mode: RevisionMode): QuestionFormat[] | undefined {
+  switch (mode) {
+    case 'quiz':
+      return ['multiple-choice'];
+    case 'true-false':
+      return ['true-false'];
+    case 'review':
+      return undefined;
+    default: {
+      const exhaustive: never = mode;
+      throw new Error(`Mode de révision non géré : ${String(exhaustive)}`);
+    }
+  }
 }

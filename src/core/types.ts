@@ -15,10 +15,14 @@ import type { Question } from '@/content/types';
 export const LOCAL_PROFILE_ID = 'local';
 
 /**
- * Mode de révision choisi à l'écran 2. Il sélectionne le format des questions
- * posées : un mode n'est donc pas un troisième format, c'est un filtre.
+ * Mode de révision. Il sélectionne le format des questions posées : un mode
+ * n'est donc pas un format de plus, c'est un filtre.
+ *
+ * `review` est la session ciblée sur les notions fragiles : elle ne filtre pas
+ * par format, puisqu'il s'agit de reprendre une notion sous toutes les formes
+ * où elle a été posée.
  */
-export type RevisionMode = 'quiz' | 'true-false';
+export type RevisionMode = 'quiz' | 'true-false' | 'review';
 
 /** Une question avec son emplacement dans le catalogue. */
 export interface QuestionRef {

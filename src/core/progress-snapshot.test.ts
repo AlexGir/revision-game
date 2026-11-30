@@ -44,6 +44,7 @@ describe('loadProgress', () => {
       profileId: 'local',
       today: '2026-11-26',
       questionCountBySubject: COUNTS,
+      conceptOf: () => undefined,
     });
 
     expect(snapshot.profile.xpTotal).toBe(0);
@@ -68,6 +69,7 @@ describe('loadProgress', () => {
       profileId: 'local',
       today: '2026-11-26',
       questionCountBySubject: COUNTS,
+      conceptOf: () => undefined,
     });
 
     expect(snapshot.stats.answered).toBe(3);
@@ -88,6 +90,7 @@ describe('loadProgress', () => {
       profileId: 'local',
       today: '2026-11-26',
       questionCountBySubject: COUNTS,
+      conceptOf: () => undefined,
     });
 
     // La base garde encore 5 : c'est l'affichage qui doit dire la vérité du
@@ -109,6 +112,7 @@ describe('loadProgress', () => {
       profileId: 'local',
       today: '2026-11-26',
       questionCountBySubject: COUNTS,
+      conceptOf: () => undefined,
     });
 
     expect(snapshot.streak).toBe(4);
@@ -125,6 +129,7 @@ describe('loadProgress', () => {
       profileId: 'local',
       today: '2026-11-26',
       questionCountBySubject: COUNTS,
+      conceptOf: () => undefined,
     });
 
     expect(snapshot.unlocked.map((entry) => entry.definition.id)).toEqual([
@@ -145,6 +150,7 @@ describe('loadProgress', () => {
       profileId: 'local',
       today: '2026-11-26',
       questionCountBySubject: COUNTS,
+      conceptOf: () => undefined,
       historyLength: 3,
     });
 
@@ -166,6 +172,7 @@ describe('subjectProgress', () => {
       profileId: 'local',
       today: '2026-11-26',
       questionCountBySubject: COUNTS,
+      conceptOf: () => undefined,
     });
 
     expect(subjectProgress(snapshot, 'javascript', 4)).toEqual({
@@ -183,6 +190,7 @@ describe('subjectProgress', () => {
       profileId: 'local',
       today: '2026-11-26',
       questionCountBySubject: COUNTS,
+      conceptOf: () => undefined,
     });
 
     expect(subjectProgress(snapshot, 'spanish', 6)).toEqual({

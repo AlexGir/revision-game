@@ -40,6 +40,12 @@ export interface UseRevisionSessionInput {
    * sujet a moins de questions dans ce format.
    */
   length?: number;
+  /**
+   * Notions à réviser. Omis, toutes les questions du sujet sont candidates ;
+   * renseigné, la session ne pose que celles-là. C'est par là que passe la
+   * session ciblée sur les lacunes.
+   */
+  concepts?: string[];
 }
 
 export interface RevisionSessionController {
@@ -58,7 +64,10 @@ export interface RevisionSessionController {
 }
 
 export function useRevisionSession(input: UseRevisionSessionInput): RevisionSessionController {
-  const { subjectId, mode, length } = input;
+  const { subjectId, mode, length, concepts } = input;
+  // Les tableaux changent d'identité à chaque rendu : on compare leur contenu
+  // pour ne pas redémarrer la session à chaque passage.
+  const conceptsKey = concepts?.join(',') ?? '';
 
   const [state, setState] = useState<SessionState | null>(null);
   const [status, setStatus] = useState<SessionStatus>('preparing');
@@ -83,6 +92,7 @@ export function useRevisionSession(input: UseRevisionSessionInput): RevisionSess
     const questions = selectQuestions(content.listQuestions(subjectId), {
       limit,
       formats: formatsForMode(mode),
+      concepts: conceptsKey === '' ? undefined : conceptsKey.split(','),
     });
 
     if (questions.length === 0) {
@@ -105,7 +115,7 @@ export function useRevisionSession(input: UseRevisionSessionInput): RevisionSess
       }),
     );
     setStatus('playing');
-  }, [subjectId, mode, length]);
+  }, [subjectId, mode, length, conceptsKey]);
 
   useEffect(() => {
     if (startedRef.current) return;

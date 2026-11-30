@@ -70,6 +70,7 @@ export function progressSnapshot(overrides: Partial<ProgressSnapshot> = {}): Pro
     streak: 0,
     bestStreak: 0,
     stats: { answered: 0, correct: 0, accuracy: 0, sessionCount: 0, bySubject: [] },
+    concepts: [],
     mastery: {},
     unlocked: [],
     recentSessions: [],

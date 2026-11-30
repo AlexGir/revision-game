@@ -3,6 +3,7 @@ import { levelFromXp, type LevelProgress } from './gamification/levels';
 import { visibleStreak } from './gamification/streak';
 import type { ProgressRepositories } from './ports/repositories';
 import { aggregate, masteryBySubject, type Stats } from './stats/aggregate';
+import { aggregateConcepts, type ConceptStats } from './stats/concepts';
 import type { ProfileRecord, SessionRecord } from './types';
 
 /**
@@ -33,6 +34,11 @@ export interface ProgressSnapshot {
   streak: number;
   bestStreak: number;
   stats: Stats;
+  /**
+   * Statistiques par notion, d'où se déduisent les lacunes. Les notions
+   * jamais rencontrées n'y figurent pas : on ne peut rien dire d'elles.
+   */
+  concepts: ConceptStats[];
   /** Part des questions réussies au moins une fois, par sujet, de 0 à 1. */
   mastery: Record<string, number>;
   unlocked: UnlockedAchievement[];
@@ -45,6 +51,12 @@ export interface LoadProgressInput {
   /** Jour local `YYYY-MM-DD`, pour juger si la série tient encore. */
   today: string;
   questionCountBySubject: Record<string, number>;
+  /**
+   * Notion révisée par une question. Passée en fonction plutôt qu'en table :
+   * `core/` n'a pas à connaître le catalogue, et une question disparue rend
+   * simplement `undefined`.
+   */
+  conceptOf: (questionId: string) => string | undefined;
   /** Nombre de sessions d'historique à remonter. */
   historyLength?: number;
 }
@@ -73,6 +85,7 @@ export async function loadProgress(
     // `aggregate` compte les sessions depuis la liste qu'on lui passe ; ici
     // c'est le dépôt qui sait les compter sans toutes les charger.
     stats: { ...stats, sessionCount: sessions },
+    concepts: aggregateConcepts(attempts, input.conceptOf),
     mastery: masteryBySubject(attempts, input.questionCountBySubject),
     unlocked: unlockedRecords
       .map((record) => {

@@ -41,7 +41,7 @@ test('une session remplit les statistiques', async ({ page }) => {
 
   await expect(page.getByText('Questions traitées')).toBeVisible();
   await expect(page.getByText('Par sujet')).toBeVisible();
-  await expect(page.getByRole('link', { name: /Espagnol/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Espagnol/ })).toBeVisible();
 
   // Le premier succès est débloqué et daté.
   await expect(page.getByText('Premier pas')).toBeVisible();
