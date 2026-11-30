@@ -176,6 +176,9 @@ Repris de `portfolio-platform`, sans modification des valeurs : voir `src/app/gl
   sont `next`, `react`, `react-dom`, `zod` et `idb`.
 - **Toujours lancer `pnpm typecheck`, `pnpm lint` et `pnpm test`** après un changement, et dire
   ce qui a réellement été exécuté.
+- **Les polices sont embarquées** dans `src/app/fonts` et chargées par `next/font/local` : un
+  build ne doit dépendre que du dépôt. Ne pas revenir à `next/font/google`, dont l'appel réseau
+  a déjà fait échouer deux déploiements.
 - **Le build passe par Turbopack**, et c'est mesuré : avec 150 questions, webpack met 7 min 42 s
   là où Turbopack met 5 s, pour le même commit. Si un jour le build redevient très lent,
   comparer avec `pnpm build:webpack` avant de soupçonner les contenus.

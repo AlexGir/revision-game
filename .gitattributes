@@ -8,3 +8,6 @@
 *.woff binary
 *.woff2 binary
 pnpm-lock.yaml -diff linguist-generated
+
+# Polices embarquées : binaires, pas de diff utile
+*.woff2 binary

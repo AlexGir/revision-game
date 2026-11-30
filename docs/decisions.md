@@ -255,6 +255,27 @@ permanence, et sans contenu une fois sur deux, cesse d'être lu. Elle nomme auss
 concernées : une proposition qui dit ce qu'elle contient s'accepte ou se refuse en connaissance
 de cause.
 
+## 2026-11-30 — Les polices sont embarquées
+
+`next/font/google` télécharge les fichiers de polices **pendant le build**. Deux fois en quatre
+jours, cet appel réseau a fait échouer un job d'intégration continue alors que le même commit
+passait dans un autre job quelques minutes plus tôt, sous deux formes selon le bundler :
+
+- webpack : `TypeError: Cannot read properties of null (reading '1')`
+- Turbopack : `NextFontGoogleFontFileReplacer ... failed`
+
+Le remède était de relancer le job, mais une CI rouge sur `main` saute le déploiement en
+silence : la production restait sur la version précédente pour une raison qui n'était pas dans
+le code.
+
+Les quatre fichiers (Inter, Fraunces droit et italique, JetBrains Mono), sous-ensemble latin,
+vivent donc dans `src/app/fonts` et passent par `next/font/local`. Ce sont exactement ceux qui
+étaient servis jusqu'ici, et Next les traite de la même façon : nom haché, préchargement, cache
+immuable.
+
+**Coût** : environ 350 ko dans le dépôt, et une mise à jour de police devient un geste manuel.
+**Gain** : le build ne dépend plus que du dépôt.
+
 ## 2026-11-30 — Le build passe à Turbopack
 
 Mesuré sur le même commit, avec 150 questions au catalogue :

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Fraunces, Inter, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { ThemeScript } from '@/components/theme-script';
 
@@ -8,26 +8,40 @@ import { ThemeScript } from '@/components/theme-script';
  * Mêmes trois familles que le portfolio : Inter pour le corps, Fraunces pour
  * le display, JetBrains Mono pour les labels et tous les chiffres (score,
  * progression, XP, série), où elle est particulièrement à sa place.
+ *
+ * Les fichiers sont **embarqués** (`src/app/fonts`, sous-ensemble latin,
+ * environ 350 ko) plutôt que téléchargés par `next/font/google` pendant le
+ * build. Deux fois en quatre jours, cet appel réseau a fait échouer un job
+ * d'intégration continue alors que le même commit passait ailleurs, ce qui
+ * bloque le déploiement pour une raison qui n'est pas dans le code. Un build
+ * ne devrait dépendre que du dépôt.
+ *
+ * Ce sont les mêmes fichiers que ceux servis jusqu'ici : Next les traite de
+ * la même façon, avec un nom haché et une mise en cache immuable.
  */
-const sans = Inter({
-  subsets: ['latin'],
+const sans = localFont({
+  src: './fonts/inter-latin.woff2',
   variable: '--font-inter',
   display: 'swap',
+  weight: '100 900',
 });
 
-const display = Fraunces({
-  subsets: ['latin'],
+const display = localFont({
+  // Les deux coupes de la police variable : l'italique est une vraie coupe
+  // dessinée, pas une inclinaison synthétique.
+  src: [
+    { path: './fonts/fraunces-latin.woff2', style: 'normal', weight: '100 900' },
+    { path: './fonts/fraunces-latin-italic.woff2', style: 'italic', weight: '100 900' },
+  ],
   variable: '--font-fraunces',
-  axes: ['opsz', 'SOFT', 'WONK'],
-  style: ['normal', 'italic'],
   display: 'swap',
 });
 
-const mono = JetBrains_Mono({
-  subsets: ['latin'],
+const mono = localFont({
+  src: './fonts/jetbrains-mono-latin.woff2',
   variable: '--font-jetbrains-mono',
-  weight: ['400', '500'],
   display: 'swap',
+  weight: '400 500',
 });
 
 export const metadata: Metadata = {

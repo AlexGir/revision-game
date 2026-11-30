@@ -68,16 +68,10 @@ jobs:
       - name: Install Chromium
         run: pnpm e2e:install
 
-      # Playwright construit l'application avant de la servir, et ce build
-      # passe par `next/font`, qui va chercher les polices sur le réseau. Cet
-      # appel échoue parfois alors que le même build vient de passer dans un
-      # autre job : relancer ce job avant de chercher une cause dans le code.
-      # Deux formes rencontrées pour la même panne :
-      #   - webpack : « TypeError: Cannot read properties of null (reading '1') »
-      #   - Turbopack : « NextFontGoogleFontFileReplacer ... failed »
-      # Arrivé les 26 et 30 novembre 2026, et sur le portfolio avant ça. Le
-      # correctif durable serait d'embarquer les fichiers de polices et de
-      # passer à `next/font/local`, au prix d'environ 400 ko dans le dépôt.
+      # Playwright construit l'application avant de la servir, avec la même
+      # commande que la production. Ce build ne touche plus au réseau depuis
+      # que les polices sont embarquées (voir docs/decisions.md) : un échec
+      # ici désigne donc le code, et non un aléa de téléchargement.
       - name: Run Playwright
         run: pnpm e2e
 
@@ -87,10 +81,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # `next/font` va chercher les CSS de polices pendant le build, et cet
-      # appel a déjà échoué dans une image alors que le même build passait en
-      # CI quelques minutes plus tôt. Devant une erreur `next/font`, relancer
-      # ce job avant de chercher une cause dans le code.
       - name: Build web image
         run: docker build -f infra/docker/web.Dockerfile -t revisions-web:ci .
 
