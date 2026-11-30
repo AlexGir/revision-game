@@ -96,7 +96,7 @@ entre deux runtimes. Quatre couches, dépendances à sens unique.
 | `pnpm test`                         | Vitest                               |
 | `pnpm typecheck`                    | `tsc --noEmit`                       |
 | `pnpm lint`                         | ESLint                               |
-| `pnpm build`                        | Build de production                  |
+| `pnpm build`                        | Build de production (Turbopack)      |
 | `pnpm e2e`                          | Playwright (port 3300)               |
 | `pnpm format` / `pnpm format:check` | Prettier                             |
 
@@ -176,6 +176,9 @@ Repris de `portfolio-platform`, sans modification des valeurs : voir `src/app/gl
   sont `next`, `react`, `react-dom`, `zod` et `idb`.
 - **Toujours lancer `pnpm typecheck`, `pnpm lint` et `pnpm test`** après un changement, et dire
   ce qui a réellement été exécuté.
+- **Le build passe par Turbopack**, et c'est mesuré : avec 150 questions, webpack met 7 min 42 s
+  là où Turbopack met 5 s, pour le même commit. Si un jour le build redevient très lent,
+  comparer avec `pnpm build:webpack` avant de soupçonner les contenus.
 - **Ne jamais lancer la suite e2e pendant que `pnpm dev` tourne** : le `next build` de
   Playwright écrase le `.next` du serveur de développement, qui répond alors 500 partout.
   Récupération : arrêter le serveur, `rm -rf .next`, relancer.

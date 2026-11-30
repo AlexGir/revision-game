@@ -12,7 +12,7 @@
   },
   "scripts": {
     "dev": "next dev --port 3200",
-    "build": "next build",
+    "build": "next build --turbopack",
     "start": "next start --port 3200",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -22,7 +22,8 @@
     "e2e:install": "playwright install --with-deps chromium",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,yml,yaml,css}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,md,yml,yaml,css}\"",
-    "icons:capture": "node --experimental-strip-types scripts/capture-icons.mts"
+    "icons:capture": "node --experimental-strip-types scripts/capture-icons.mts",
+    "build:webpack": "next build"
   },
   "dependencies": {
     "idb": "^8.0.0",

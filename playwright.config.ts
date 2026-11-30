@@ -20,9 +20,12 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: `pnpm exec next build && pnpm exec next start --port ${PORT}`,
+    // `pnpm build`, pour construire exactement comme la production : même
+    // bundler, mêmes options. Lancer `next build` directement reviendrait à
+    // tester autre chose que ce qui est déployé.
+    command: `pnpm build && pnpm exec next start --port ${PORT}`,
     url: baseURL,
-    timeout: 120_000,
+    timeout: 180_000,
     reuseExistingServer: !process.env.CI,
     env: {
       // L'image Docker est construite à part par la CI ; la sortie standalone

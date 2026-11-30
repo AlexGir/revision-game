@@ -227,6 +227,28 @@ l'arbre dans les deux cas, ce qui lui conserve son état.
 - **Les écritures de fin de session ne sont pas atomiques entre les magasins** (voir plus
   haut) : les réponses passent en premier.
 
+## 2026-11-30 — Le build passe à Turbopack
+
+Mesuré sur le même commit, avec 150 questions au catalogue :
+
+| Bundler                              | Compilation    |
+| ------------------------------------ | -------------- |
+| webpack (`next build`)               | **7 min 42 s** |
+| Turbopack (`next build --turbopack`) | **5,3 s**      |
+
+Avec 22 questions, webpack prenait 11 s : le coût n'est donc pas proportionnel au volume, il
+explose. Le catalogue entier arrive dans un seul graphe de modules côté client, et c'est là que
+webpack s'effondre. Turbopack compile la même chose sans sourciller.
+
+Le script `build` emploie donc `--turbopack`, en développement comme en intégration continue et
+dans l'image Docker : un seul bundler partout, pas de divergence entre ce qui est testé et ce
+qui est déployé. `pnpm build:webpack` reste disponible pour comparer en cas de doute.
+
+**Ce que cela décale** : le découpage des contenus par sujet en imports dynamiques, prévu
+« à quelques centaines de questions », n'est plus urgent pour le temps de compilation. Il le
+redeviendra pour le **poids transmis** : la route de session pèse 65,8 ko de contenus, et tout
+le catalogue descend chez l'utilisateur même s'il ne révise qu'un sujet.
+
 ## 2026-11-26 — Contenus d'amorçage à relire
 
 Les deux sujets livrés en phase 2 (JavaScript, 16 questions ; Espagnol, 6 questions) existent
