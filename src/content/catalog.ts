@@ -2,6 +2,7 @@ import type { Subject, SubjectCategory } from './types';
 import { express } from './subjects/express/subject';
 import { javascript } from './subjects/javascript/subject';
 import { nodejs } from './subjects/nodejs/subject';
+import { rendering } from './subjects/rendering/subject';
 import { spanish } from './subjects/spanish/subject';
 import { typescript } from './subjects/typescript/subject';
 
@@ -12,7 +13,7 @@ import { typescript } from './subjects/typescript/subject';
  * un fichier par chapitre, puis importer le sujet ici. Aucune modification du
  * moteur de révision, des écrans ou du stockage n'est nécessaire.
  */
-export const subjects: Subject[] = [javascript, typescript, nodejs, express, spanish];
+export const subjects: Subject[] = [javascript, typescript, rendering, nodejs, express, spanish];
 
 /** Libellés et ordre d'affichage des catégories de l'écran de sélection. */
 export const CATEGORY_LABELS: Record<SubjectCategory, string> = {
