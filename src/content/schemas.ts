@@ -211,6 +211,16 @@ export const chapterSchema = z.object({
 
 export const subjectSchema = z.object({
   id: idSchema,
+  /**
+   * Préfixe des identifiants de questions et de notions du sujet, par exemple
+   * `ts` pour `typescript`.
+   *
+   * Déclaré ici et pas déduit : un identifiant doit rester lisible dans un
+   * export de données, et `typescript.generics.001` serait pénible à écrire
+   * quarante fois. Le sujet porte donc sa convention, et les tests la lisent
+   * au lieu de connaître la liste des sujets.
+   */
+  idPrefix: z.string().regex(/^[a-z0-9]+$/, 'préfixe en minuscules, sans séparateur'),
   name: nonEmpty,
   /** Une phrase pour la carte de l'écran de sélection. */
   description: nonEmpty,

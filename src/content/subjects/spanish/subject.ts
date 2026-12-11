@@ -3,6 +3,7 @@ import { vocabulary } from './vocabulary';
 
 export const spanish: Subject = {
   id: 'spanish',
+  idPrefix: 'es',
   name: 'Espagnol',
   description: 'Ser ou estar, genre des noms, faux amis : les bases qui se perdent le plus vite.',
   category: 'languages',

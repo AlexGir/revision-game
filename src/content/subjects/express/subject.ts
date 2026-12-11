@@ -13,6 +13,7 @@ import { routing } from './routing';
  */
 export const express: Subject = {
   id: 'express',
+  idPrefix: 'express',
   name: 'Express',
   description:
     'Routage, middlewares, erreurs, mise en production : le détail qui fait tomber une API.',

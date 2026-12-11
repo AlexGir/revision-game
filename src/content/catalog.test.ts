@@ -43,15 +43,11 @@ describe('catalogue', () => {
   it('nomme chaque question `<sujet>.<chapitre>.<numéro>`', () => {
     // La convention rend un identifiant lisible dans l'historique et dans un
     // export de données, et elle évite qu'une question change de sujet par
-    // copier-coller sans que personne le voie.
-    const subjectPrefix: Record<string, string> = {
-      javascript: 'js',
-      spanish: 'es',
-      nodejs: 'node',
-      express: 'express',
-    };
+    // copier-coller sans que personne le voie. Le préfixe est déclaré par le
+    // sujet : ce test ne connaît pas la liste des sujets, donc en ajouter un
+    // ne demande de toucher à rien ici.
     for (const subject of subjects) {
-      const prefix = subjectPrefix[subject.id] ?? subject.id;
+      const prefix = subject.idPrefix;
       for (const chapter of subject.chapters) {
         for (const question of chapter.questions) {
           expect(question.id, `question ${question.id}`).toMatch(
@@ -109,18 +105,18 @@ describe('catalogue', () => {
   it('préfixe les notions comme les identifiants de question', () => {
     // Même convention que les questions : la notion dit à quel sujet elle
     // appartient, ce qui garde les identifiants lisibles dans un export.
-    const subjectPrefix: Record<string, string> = {
-      javascript: 'js',
-      spanish: 'es',
-      nodejs: 'node',
-      express: 'express',
-    };
     for (const subject of subjects) {
-      const prefix = subjectPrefix[subject.id] ?? subject.id;
       for (const concept of subject.concepts) {
-        expect(concept.id, `notion ${concept.id}`).toMatch(new RegExp(`^${prefix}\\.`));
+        expect(concept.id, `notion ${concept.id}`).toMatch(new RegExp(`^${subject.idPrefix}\\.`));
       }
     }
+  });
+
+  it("n'attribue pas le même préfixe à deux sujets", () => {
+    // Deux sujets au même préfixe rendraient les identifiants ambigus, et
+    // mélangeraient leurs notions dans les statistiques.
+    const prefixes = subjects.map((subject) => subject.idPrefix);
+    expect(new Set(prefixes).size, prefixes.join(', ')).toBe(prefixes.length);
   });
 
   it('varie les formulations des notions les plus travaillées', () => {

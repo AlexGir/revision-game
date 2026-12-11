@@ -24,6 +24,7 @@ import { streams } from './streams';
  */
 export const nodejs: Subject = {
   id: 'nodejs',
+  idPrefix: 'node',
   name: 'Node.js',
   description: "Modules, boucle d'événements, flux, erreurs : ce qui fait tomber un service.",
   category: 'development',

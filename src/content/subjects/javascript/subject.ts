@@ -10,6 +10,7 @@ import { promises } from './promises';
  */
 export const javascript: Subject = {
   id: 'javascript',
+  idPrefix: 'js',
   name: 'JavaScript',
   description: 'Types, portée, égalité, asynchrone : le socle du langage et ses pièges.',
   category: 'development',
