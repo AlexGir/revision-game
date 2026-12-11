@@ -203,7 +203,7 @@ export const errors: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Le `try` n'entoure que l'**appel** à `readFile`, qui rend la main aussitôt. Le callback est exécuté bien plus tard, depuis la boucle d'événements, avec une pile d'appels qui n'a plus rien à voir : le `throw` remonte jusqu'à `uncaughtException` et arrête le processus.",
+          text: "Le `try` n'entoure que l'« appel » à `readFile`, qui rend la main aussitôt. Le callback est exécuté bien plus tard, depuis la boucle d'événements, avec une pile d'appels qui n'a plus rien à voir : le `throw` remonte jusqu'à `uncaughtException` et arrête le processus.",
         },
         {
           type: 'paragraph',
@@ -235,7 +235,7 @@ export const errors: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "`process.exit()` arrête le processus **immédiatement** : les opérations asynchrones en cours sont abandonnées là où elles en sont, et les écritures encore en file d'attente ne partiront jamais. Le fichier peut rester vide ou tronqué.",
+          text: "`process.exit()` arrête le processus « immédiatement » : les opérations asynchrones en cours sont abandonnées là où elles en sont, et les écritures encore en file d'attente ne partiront jamais. Le fichier peut rester vide ou tronqué.",
         },
         {
           type: 'code',

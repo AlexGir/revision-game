@@ -112,7 +112,7 @@ export const streams: Chapter = {
         {
           type: 'callout',
           variant: 'mistake',
-          text: "Sans `pipeline`, il faut un `.on('error', …)` sur **chaque** flux de la chaîne, et penser à détruire les autres. C'est précisément ce qu'on oublie.",
+          text: "Sans `pipeline`, il faut un `.on('error', …)` sur « chaque » flux de la chaîne, et penser à détruire les autres. C'est précisément ce qu'on oublie.",
         },
       ],
       tags: ['flux', 'erreurs'],
@@ -199,7 +199,7 @@ export const streams: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "La longueur d'un `Buffer` se compte en **octets**, pas en caractères. En UTF-8, « é » en occupe deux : le résultat est 5.",
+          text: "La longueur d'un `Buffer` se compte en « octets », pas en caractères. En UTF-8, « é » en occupe deux : le résultat est 5.",
         },
         {
           type: 'code',

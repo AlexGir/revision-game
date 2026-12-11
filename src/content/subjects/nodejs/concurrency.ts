@@ -26,7 +26,7 @@ export const concurrency: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Les trois autres cas sont des **attentes** : Node les traite déjà sans bloquer, et les déplacer dans un fil n'accélère rien. Un worker ne sert qu'à déporter du travail qui occupe réellement le processeur.",
+          text: "Les trois autres cas sont des « attentes » : Node les traite déjà sans bloquer, et les déplacer dans un fil n'accélère rien. Un worker ne sert qu'à déporter du travail qui occupe réellement le processeur.",
         },
         {
           type: 'paragraph',
@@ -130,7 +130,7 @@ export const concurrency: Chapter = {
         },
         {
           type: 'paragraph',
-          text: '`cluster` est pensé pour répartir des **requêtes** indépendantes, pas pour découper une tâche. Pour cela, ce sont les `worker_threads` et un découpage explicite qui conviennent.',
+          text: '`cluster` est pensé pour répartir des « requêtes » indépendantes, pas pour découper une tâche. Pour cela, ce sont les `worker_threads` et un découpage explicite qui conviennent.',
         },
       ],
       tags: ['concurrence'],
@@ -195,7 +195,7 @@ export const concurrency: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Une promesse démarre son travail au moment où elle est **créée**, pas quand on l'attend. Les deux appels sont donc déjà en vol, et `Promise.all` ne fait qu'attendre leurs résultats.",
+          text: "Une promesse démarre son travail au moment où elle est « créée », pas quand on l'attend. Les deux appels sont donc déjà en vol, et `Promise.all` ne fait qu'attendre leurs résultats.",
         },
         {
           type: 'paragraph',
@@ -240,7 +240,7 @@ export const concurrency: Chapter = {
         },
         {
           type: 'paragraph',
-          text: "Le monothread ne protège que du code **synchrone** : entre deux `await`, tout peut s'intercaler.",
+          text: "Le monothread ne protège que du code « synchrone » : entre deux `await`, tout peut s'intercaler.",
         },
         {
           type: 'callout',

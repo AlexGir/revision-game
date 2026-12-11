@@ -34,7 +34,7 @@ export const generics: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Un générique n'ajoute pas de vérification : il **relie** des types entre eux. `premier(utilisateurs)` rend un `Utilisateur | undefined`, alors que la version `any` rend `any`, et éteint la vérification pour tout ce qui suit.",
+          text: "Un générique n'ajoute pas de vérification : il « relie » des types entre eux. `premier(utilisateurs)` rend un `Utilisateur | undefined`, alors que la version `any` rend `any`, et éteint la vérification pour tout ce qui suit.",
         },
         {
           type: 'paragraph',
@@ -104,7 +104,7 @@ export const generics: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "`Omit` retire des clés d'un objet, `Pick` en garde une partie. `Exclude` travaille sur les **unions**, pas sur les objets : il retirerait un membre d'une union de types, ce qui n'a pas de sens ici.",
+          text: "`Omit` retire des clés d'un objet, `Pick` en garde une partie. `Exclude` travaille sur les « unions », pas sur les objets : il retirerait un membre d'une union de types, ce qui n'a pas de sens ici.",
         },
         {
           type: 'table',
@@ -143,7 +143,7 @@ export const generics: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "`Partial` ne travaille qu'au premier niveau : `serveur` devient optionnel, mais s'il est fourni, il doit l'être **en entier**, avec son hôte et son port.",
+          text: "`Partial` ne travaille qu'au premier niveau : `serveur` devient optionnel, mais s'il est fourni, il doit l'être « en entier », avec son hôte et son port.",
         },
         {
           type: 'paragraph',
@@ -213,7 +213,7 @@ export const generics: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Un type conditionnel appliqué à un paramètre de type nu **se distribue** sur les membres de l'union : le test est fait sur `string` d'un côté, sur `null` de l'autre, et les résultats sont réunis. Ce qui donne `string | never`, soit `string`.",
+          text: "Un type conditionnel appliqué à un paramètre de type nu « se distribue » sur les membres de l'union : le test est fait sur `string` d'un côté, sur `null` de l'autre, et les résultats sont réunis. Ce qui donne `string | never`, soit `string`.",
         },
         {
           type: 'paragraph',
@@ -290,7 +290,7 @@ export const generics: Chapter = {
         },
         {
           type: 'paragraph',
-          text: "Renvoyer `never` depuis cette clause **retire** la clé : c'est la façon d'écrire un filtre sur les propriétés, par exemple pour ne garder que celles d'un certain type.",
+          text: "Renvoyer `never` depuis cette clause « retire » la clé : c'est la façon d'écrire un filtre sur les propriétés, par exemple pour ne garder que celles d'un certain type.",
         },
         {
           type: 'code',
@@ -355,7 +355,7 @@ export const generics: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: 'Un gabarit peut contenir `string` comme partie variable : il décrit alors une **forme** de chaîne. Toute chaîne commençant par deux tirets convient, les autres sont refusées.',
+          text: 'Un gabarit peut contenir `string` comme partie variable : il décrit alors une « forme » de chaîne. Toute chaîne commençant par deux tirets convient, les autres sont refusées.',
         },
         {
           type: 'paragraph',

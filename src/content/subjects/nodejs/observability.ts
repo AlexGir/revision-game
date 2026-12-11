@@ -185,7 +185,7 @@ export const observability: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "`console.log` sérialise, et l'écriture est **synchrone** quand la sortie est un fichier ou un terminal : des journaux verbeux dans une boucle chaude bloquent la boucle d'événements comme n'importe quel calcul.",
+          text: "`console.log` sérialise, et l'écriture est « synchrone » quand la sortie est un fichier ou un terminal : des journaux verbeux dans une boucle chaude bloquent la boucle d'événements comme n'importe quel calcul.",
         },
         {
           type: 'paragraph',

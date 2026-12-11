@@ -205,7 +205,7 @@ export const narrowing: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Le compilateur ne vérifie pas que le corps prouve l'affirmation : un prédicat est une **promesse** que l'on fait, pas une démonstration qu'il contrôle. Ce code compile, et affinera vers `string` des valeurs qui sont des nombres.",
+          text: "Le compilateur ne vérifie pas que le corps prouve l'affirmation : un prédicat est une « promesse » que l'on fait, pas une démonstration qu'il contrôle. Ce code compile, et affinera vers `string` des valeurs qui sont des nombres.",
         },
         {
           type: 'callout',

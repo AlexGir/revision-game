@@ -129,7 +129,7 @@ export const production: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "CORS est une règle appliquée **par le navigateur**, pour protéger l'utilisateur d'un site tiers qui ferait des requêtes en son nom. Un `curl`, un script Node ou un client mobile l'ignorent complètement : la requête part et la réponse arrive.",
+          text: "CORS est une règle appliquée « par le navigateur », pour protéger l'utilisateur d'un site tiers qui ferait des requêtes en son nom. Un `curl`, un script Node ou un client mobile l'ignorent complètement : la requête part et la réponse arrive.",
         },
         {
           type: 'callout',

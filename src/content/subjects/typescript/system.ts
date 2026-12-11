@@ -38,7 +38,7 @@ export const system: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "TypeScript compare les **formes**, pas les noms : tout objet qui porte un `x` et un `y` de type `number` est un `Point`. C'est l'inverse de Java ou C#, où il faut déclarer la parenté.",
+          text: "TypeScript compare les « formes », pas les noms : tout objet qui porte un `x` et un `y` de type `number` est un `Point`. C'est l'inverse de Java ou C#, où il faut déclarer la parenté.",
         },
         {
           type: 'paragraph',
@@ -70,7 +70,7 @@ export const system: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "La première passe : la variable a bien la forme attendue, et une propriété en trop ne gêne pas le typage structurel. La seconde échoue, parce qu'un **objet littéral** affecté directement subit un contrôle de propriétés excédentaires.",
+          text: "La première passe : la variable a bien la forme attendue, et une propriété en trop ne gêne pas le typage structurel. La seconde échoue, parce qu'un « objet littéral » affecté directement subit un contrôle de propriétés excédentaires.",
         },
         {
           type: 'paragraph',
@@ -166,7 +166,7 @@ export const system: Chapter = {
         },
       ],
       choices: [
-        { id: 'a', text: 'Seulement aux membres présents dans **tous** les cas, donc `nom`' },
+        { id: 'a', text: 'Seulement aux membres présents dans « tous » les cas, donc `nom`' },
         { id: 'b', text: "À tous les membres des deux types, l'union les réunit" },
         { id: 'c', text: "À aucun membre : il faut toujours affiner d'abord" },
         { id: 'd', text: "À ceux du premier type de l'union" },
@@ -179,7 +179,7 @@ export const system: Chapter = {
         },
         {
           type: 'paragraph',
-          text: "C'est l'intersection qui fait l'inverse : `Chien & Chat` possède **tous** les membres des deux. Le vocabulaire déroute, parce que l'union des types donne l'intersection des membres accessibles.",
+          text: "C'est l'intersection qui fait l'inverse : `Chien & Chat` possède « tous » les membres des deux. Le vocabulaire déroute, parce que l'union des types donne l'intersection des membres accessibles.",
         },
         {
           type: 'table',
@@ -316,7 +316,7 @@ export const system: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Une interface décrit la forme d'un objet et rien d'autre. Un alias nomme **n'importe quel** type : une union, un littéral, un tuple, un type conditionnel ou mappé.",
+          text: "Une interface décrit la forme d'un objet et rien d'autre. Un alias nomme « n'importe quel » type : une union, un littéral, un tuple, un type conditionnel ou mappé.",
         },
         {
           type: 'table',
@@ -352,7 +352,7 @@ export const system: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Deux interfaces du même nom **fusionnent**. C'est ce qui permet d'ajouter des propriétés à un type déclaré par une bibliothèque, par exemple pour étendre `Request` d'Express avec l'utilisateur authentifié.",
+          text: "Deux interfaces du même nom « fusionnent ». C'est ce qui permet d'ajouter des propriétés à un type déclaré par une bibliothèque, par exemple pour étendre `Request` d'Express avec l'utilisateur authentifié.",
         },
         {
           type: 'code',

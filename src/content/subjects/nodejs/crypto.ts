@@ -53,7 +53,7 @@ export const crypto: Chapter = {
         },
         {
           type: 'paragraph',
-          text: "La ligne de partage est là : tout ce qui sert de **secret** ou de preuve d'identité exige un générateur cryptographique. Un tirage, une animation, un échantillonnage de journaux, non.",
+          text: "La ligne de partage est là : tout ce qui sert de « secret » ou de preuve d'identité exige un générateur cryptographique. Un tirage, une animation, un échantillonnage de journaux, non.",
         },
         {
           type: 'callout',
@@ -80,11 +80,11 @@ export const crypto: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: 'Les fonctions de la famille SHA sont conçues pour être **rapides** : une carte graphique en calcule des milliards par seconde, et un mot de passe courant tombe en quelques minutes, sel ou pas. Le sel protège des tables précalculées, pas de la force brute.',
+          text: 'Les fonctions de la famille SHA sont conçues pour être « rapides » : une carte graphique en calcule des milliards par seconde, et un mot de passe courant tombe en quelques minutes, sel ou pas. Le sel protège des tables précalculées, pas de la force brute.',
         },
         {
           type: 'paragraph',
-          text: "bcrypt, scrypt et Argon2 sont lents **exprès**, avec un coût qu'on augmente à mesure que le matériel progresse. Chiffrer serait pire que tout : une clé volée révèle tous les mots de passe en clair.",
+          text: "bcrypt, scrypt et Argon2 sont lents « exprès », avec un coût qu'on augmente à mesure que le matériel progresse. Chiffrer serait pire que tout : une clé volée révèle tous les mots de passe en clair.",
         },
         {
           type: 'code',
@@ -148,7 +148,7 @@ export const crypto: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Un hachage simple ne prouve rien : n'importe qui peut le calculer. Le HMAC mêle un **secret partagé** au contenu, et seul celui qui détient ce secret peut produire une signature valable.",
+          text: "Un hachage simple ne prouve rien : n'importe qui peut le calculer. Le HMAC mêle un « secret partagé » au contenu, et seul celui qui détient ce secret peut produire une signature valable.",
         },
         {
           type: 'code',
@@ -158,7 +158,7 @@ export const crypto: Chapter = {
         {
           type: 'callout',
           variant: 'warning',
-          text: "Le calcul porte sur le **corps brut**, avant toute analyse : `express.json()` reconstruit un objet puis le re-sérialise différemment, et la signature ne correspond plus. D'où l'option `verify` d'`express.json`, qui permet de garder les octets d'origine.",
+          text: "Le calcul porte sur le « corps brut », avant toute analyse : `express.json()` reconstruit un objet puis le re-sérialise différemment, et la signature ne correspond plus. D'où l'option `verify` d'`express.json`, qui permet de garder les octets d'origine.",
         },
       ],
       tags: ['sécurité', 'http'],
@@ -191,7 +191,7 @@ export const crypto: Chapter = {
         {
           type: 'callout',
           variant: 'mistake',
-          text: "`timingSafeEqual` exige deux tampons de **même longueur**, faute de quoi il lève une erreur. Il faut donc vérifier la longueur d'abord, et traiter l'écart comme un refus.",
+          text: "`timingSafeEqual` exige deux tampons de « même longueur », faute de quoi il lève une erreur. Il faut donc vérifier la longueur d'abord, et traiter l'écart comme un refus.",
         },
       ],
       tags: ['sécurité'],

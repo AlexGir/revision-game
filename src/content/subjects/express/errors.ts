@@ -33,7 +33,7 @@ export const errors: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Express distingue les deux sortes de middlewares par **le nombre de paramètres déclarés**, et rien d'autre. À trois paramètres, celui-ci est enregistré comme un middleware ordinaire : il reçoit les requêtes qui n'ont trouvé aucune route, et répond 500 à tout le monde pendant que les vraies erreurs passent à côté.",
+          text: "Express distingue les deux sortes de middlewares par « le nombre de paramètres déclarés », et rien d'autre. À trois paramètres, celui-ci est enregistré comme un middleware ordinaire : il reçoit les requêtes qui n'ont trouvé aucune route, et répond 500 à tout le monde pendant que les vraies erreurs passent à côté.",
         },
         {
           type: 'code',

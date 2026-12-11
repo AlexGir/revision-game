@@ -33,7 +33,7 @@ export const processChapter: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Les variables d'environnement sont **toujours des chaînes**. `'0'` est vrai au sens booléen, donc `||` ne s'applique pas, et le port 0 demande au système d'attribuer un port libre : le serveur démarre sans erreur, sur une adresse que personne ne connaît.",
+          text: "Les variables d'environnement sont « toujours des chaînes ». `'0'` est vrai au sens booléen, donc `||` ne s'applique pas, et le port 0 demande au système d'attribuer un port libre : le serveur démarre sans erreur, sur une adresse que personne ne connaît.",
         },
         {
           type: 'code',

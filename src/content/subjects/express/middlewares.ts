@@ -66,7 +66,7 @@ export const middlewares: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "`next()` est appelé dans tous les cas, y compris après la réponse 401. La requête non authentifiée reçoit bien son 401, puis **continue** vers la route protégée, qui s'exécute et tente de répondre à son tour.",
+          text: "`next()` est appelé dans tous les cas, y compris après la réponse 401. La requête non authentifiée reçoit bien son 401, puis « continue » vers la route protégée, qui s'exécute et tente de répondre à son tour.",
         },
         {
           type: 'paragraph',
@@ -231,7 +231,7 @@ export const middlewares: Chapter = {
         },
         {
           type: 'paragraph',
-          text: "`app.locals` est partagé par **toute** l'application : il convient à une configuration ou au nom du site, jamais à quelque chose qui dépend de la requête.",
+          text: "`app.locals` est partagé par « toute » l'application : il convient à une configuration ou au nom du site, jamais à quelque chose qui dépend de la requête.",
         },
         {
           type: 'callout',

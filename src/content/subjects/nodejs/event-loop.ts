@@ -108,7 +108,7 @@ export const eventLoop: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Le code synchrone passe d'abord. Entre deux phases de la boucle, Node vide la file de `process.nextTick` **avant** celle des microtâches de promesses. `setImmediate`, lui, attend la phase *check*.",
+          text: "Le code synchrone passe d'abord. Entre deux phases de la boucle, Node vide la file de `process.nextTick` « avant » celle des microtâches de promesses. `setImmediate`, lui, attend la phase *check*.",
         },
         {
           type: 'table',

@@ -61,7 +61,7 @@ export const pipeline: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Il rend la page **visible** plus tôt, pas interactive. Le JavaScript doit quand même être téléchargé et exécuté pour que les gestionnaires d'événements existent : avant cela, on voit un bouton qui ne répond pas.",
+          text: "Il rend la page « visible » plus tôt, pas interactive. Le JavaScript doit quand même être téléchargé et exécuté pour que les gestionnaires d'événements existent : avant cela, on voit un bouton qui ne répond pas.",
         },
         {
           type: 'paragraph',
@@ -130,7 +130,7 @@ export const pipeline: Chapter = {
         {
           type: 'callout',
           variant: 'tip',
-          text: "Quand la mise à jour doit être visible tout de suite, c'est la revalidation **à la demande** qu'il faut : déclenchée par l'événement qui change le contenu, pas par un minuteur.",
+          text: "Quand la mise à jour doit être visible tout de suite, c'est la revalidation « à la demande » qu'il faut : déclenchée par l'événement qui change le contenu, pas par un minuteur.",
         },
       ],
       tags: ['rendu', 'cache'],
@@ -155,7 +155,7 @@ export const pipeline: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Le serveur a produit le balisage, le client refait le même rendu en mémoire et **adopte** les éléments existants au lieu de les recréer. Rien n'est remplacé tant que les deux correspondent.",
+          text: "Le serveur a produit le balisage, le client refait le même rendu en mémoire et « adopte » les éléments existants au lieu de les recréer. Rien n'est remplacé tant que les deux correspondent.",
         },
         {
           type: 'paragraph',
@@ -299,7 +299,7 @@ export const pipeline: Chapter = {
         },
         {
           type: 'paragraph',
-          text: "La réponse n'est pas de tout basculer côté client, mais de placer la frontière au bon endroit : le composant serveur passe les **données**, et un petit composant client porte l'interactivité.",
+          text: "La réponse n'est pas de tout basculer côté client, mais de placer la frontière au bon endroit : le composant serveur passe les « données », et un petit composant client porte l'interactivité.",
         },
         {
           type: 'code',
@@ -320,7 +320,7 @@ export const pipeline: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "La directive marque une **frontière**, pas une exclusion : le composant est quand même rendu sur le serveur pour produire le HTML initial, puis hydraté sur le client. Ce qu'elle change, c'est que son code part dans le bundle et qu'il peut utiliser l'état et les événements.",
+          text: "La directive marque une « frontière », pas une exclusion : le composant est quand même rendu sur le serveur pour produire le HTML initial, puis hydraté sur le client. Ce qu'elle change, c'est que son code part dans le bundle et qu'il peut utiliser l'état et les événements.",
         },
         {
           type: 'paragraph',

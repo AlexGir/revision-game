@@ -181,7 +181,7 @@ export const files: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "`path.join` normalise, ce qui veut dire qu'il **applique** les `..` au lieu de les refuser : `join('/srv/uploads', '../../etc/passwd')` vaut `/etc/passwd`. Express décode le paramètre avant de le passer, donc l'encodage en `%2F` ne change rien.",
+          text: "`path.join` normalise, ce qui veut dire qu'il « applique » les `..` au lieu de les refuser : `join('/srv/uploads', '../../etc/passwd')` vaut `/etc/passwd`. Express décode le paramètre avant de le passer, donc l'encodage en `%2F` ne change rien.",
         },
         {
           type: 'code',
@@ -191,7 +191,7 @@ export const files: Chapter = {
         {
           type: 'callout',
           variant: 'warning',
-          text: "La vérification se fait **après** résolution, jamais sur la chaîne reçue : chercher `..` dans l'entrée se contourne de dix façons, comparer le chemin résolu à la racine n'en laisse aucune.",
+          text: "La vérification se fait « après » résolution, jamais sur la chaîne reçue : chercher `..` dans l'entrée se contourne de dix façons, comparer le chemin résolu à la racine n'en laisse aucune.",
         },
       ],
       tags: ['chemins', 'sécurité'],

@@ -70,7 +70,7 @@ export const practice: Chapter = {
         },
         {
           type: 'paragraph',
-          text: "L'intérêt est d'avoir **une seule source** : la liste sert de valeur à l'exécution, pour itérer ou valider, et de type à la compilation. Ajouter un mode à la liste étend le type, et tous les `switch` exhaustifs du projet signalent ce qu'il reste à traiter.",
+          text: "L'intérêt est d'avoir « une seule source » : la liste sert de valeur à l'exécution, pour itérer ou valider, et de type à la compilation. Ajouter un mode à la liste étend le type, et tous les `switch` exhaustifs du projet signalent ce qu'il reste à traiter.",
         },
       ],
       tags: ['types', 'inférence'],
@@ -180,7 +180,7 @@ export const practice: Chapter = {
         {
           type: 'callout',
           variant: 'warning',
-          text: "`strict: true` ne l'active **pas** : il faut le poser à part, comme `exactOptionalPropertyTypes` ou `noImplicitOverride`. Croire que `strict` suffit est l'erreur la plus répandue sur ce point.",
+          text: "`strict: true` ne l'active « pas » : il faut le poser à part, comme `exactOptionalPropertyTypes` ou `noImplicitOverride`. Croire que `strict` suffit est l'erreur la plus répandue sur ce point.",
         },
       ],
       tags: ['configuration'],
@@ -274,7 +274,7 @@ export const practice: Chapter = {
         },
         {
           type: 'paragraph',
-          text: "Le type doit être **dérivé** du schéma, qui devient la source unique. C'est ce que fait cette application pour ses contenus pédagogiques.",
+          text: "Le type doit être « dérivé » du schéma, qui devient la source unique. C'est ce que fait cette application pour ses contenus pédagogiques.",
         },
         {
           type: 'code',

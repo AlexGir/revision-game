@@ -120,7 +120,7 @@ export const delivery: Chapter = {
         },
         {
           type: 'paragraph',
-          text: "Les métadonnées de partage doivent donc être rendues côté serveur, avec des URL **absolues** : un chemin relatif ne se résout pas chez le robot, et l'aperçu part sans image.",
+          text: "Les métadonnées de partage doivent donc être rendues côté serveur, avec des URL « absolues » : un chemin relatif ne se résout pas chez le robot, et l'aperçu part sans image.",
         },
       ],
       tags: ['référencement'],

@@ -55,7 +55,7 @@ export const npm: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "L'intervalle autorise les mineures suivantes : une installation faite plus tard peut récupérer 3.25, 3.30 ou n'importe quelle version compatible publiée entre-temps. Le manifeste décrit ce qui est **acceptable**, pas ce qui est **installé**.",
+          text: "L'intervalle autorise les mineures suivantes : une installation faite plus tard peut récupérer 3.25, 3.30 ou n'importe quelle version compatible publiée entre-temps. Le manifeste décrit ce qui est « acceptable », pas ce qui est « installé ».",
         },
         {
           type: 'paragraph',
@@ -110,7 +110,7 @@ export const npm: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Les versions figées ne concernent que les dépendances **directes**. Celles de vos dépendances gardent leurs propres intervalles, et c'est là que vit l'essentiel de l'arbre : plusieurs centaines de paquets dont vous n'avez jamais entendu parler.",
+          text: "Les versions figées ne concernent que les dépendances « directes ». Celles de vos dépendances gardent leurs propres intervalles, et c'est là que vit l'essentiel de l'arbre : plusieurs centaines de paquets dont vous n'avez jamais entendu parler.",
         },
         {
           type: 'paragraph',
@@ -144,7 +144,7 @@ export const npm: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "La distinction porte sur l'exécution : ce dont le programme a besoin **pour tourner** va dans `dependencies`, le reste dans `devDependencies`. Un compilateur, un outil de test ou un formateur appartiennent à la seconde catégorie.",
+          text: "La distinction porte sur l'exécution : ce dont le programme a besoin « pour tourner » va dans `dependencies`, le reste dans `devDependencies`. Un compilateur, un outil de test ou un formateur appartiennent à la seconde catégorie.",
         },
         {
           type: 'paragraph',

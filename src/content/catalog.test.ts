@@ -177,6 +177,59 @@ describe('catalogue', () => {
     }
   });
 
+  it("n'emploie pas de Markdown dans les textes affichés", () => {
+    // `RichText` ne rend que les backticks : des astérisques de mise en valeur
+    // ou un lien Markdown s'afficheraient littéralement à l'utilisateur. La
+    // règle était documentée, elle est maintenant vérifiée, parce que
+    // l'habitude d'écrire du Markdown est plus forte que la règle.
+    const faute = /\*\*|\[[^\]]+\]\([^)]+\)/;
+
+    for (const subject of subjects) {
+      for (const chapter of subject.chapters) {
+        for (const question of chapter.questions) {
+          const textes = [question.prompt];
+          if (question.format === 'multiple-choice') {
+            textes.push(...question.choices.map((choice) => choice.text));
+          }
+
+          for (const block of [...(question.context ?? []), ...question.explanation]) {
+            switch (block.type) {
+              case 'paragraph':
+              case 'heading':
+              case 'callout':
+                textes.push(block.text);
+                break;
+              case 'list':
+                textes.push(...block.items);
+                break;
+              case 'table':
+                textes.push(...block.headers, ...block.rows.flat());
+                break;
+              case 'link':
+                textes.push(block.label);
+                break;
+              case 'image':
+                textes.push(block.alt, block.caption ?? '');
+                break;
+              // Le code est rendu tel quel : `**` y est un opérateur, pas une
+              // mise en valeur. Seule sa légende est de la prose.
+              case 'code':
+                textes.push(block.caption ?? '');
+                break;
+              default: {
+                const exhaustive: never = block;
+                throw new Error(`bloc non traité : ${JSON.stringify(exhaustive)}`);
+              }
+            }
+          }
+
+          const fautifs = textes.filter((texte) => faute.test(texte));
+          expect(fautifs, `question ${question.id}`).toEqual([]);
+        }
+      }
+    }
+  });
+
   it('offre les deux formats pour chaque sujet proposé en mode quiz et vrai/faux', () => {
     // Les deux modes sont offerts pour tous les sujets : un sujet sans
     // question d'un format laisserait un mode vide à l'écran 2.

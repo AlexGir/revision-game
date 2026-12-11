@@ -34,7 +34,7 @@ export const routing: Chapter = {
         },
         {
           type: 'paragraph',
-          text: "Il n'y a pas de notion de spécificité comme en CSS ou dans certains routeurs. La règle est simple et il faut la connaître : **du plus précis au plus général**.",
+          text: "Il n'y a pas de notion de spécificité comme en CSS ou dans certains routeurs. La règle est simple et il faut la connaître : « du plus précis au plus général ».",
         },
         {
           type: 'code',
@@ -127,7 +127,7 @@ export const routing: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "Une clé répétée donne un **tableau** : `req.query.tag` vaut `['node', 'express']`. Avec une seule occurrence, c'est une chaîne. Le type dépend donc de ce que le client envoie.",
+          text: "Une clé répétée donne un « tableau » : `req.query.tag` vaut `['node', 'express']`. Avec une seule occurrence, c'est une chaîne. Le type dépend donc de ce que le client envoie.",
         },
         {
           type: 'code',
@@ -200,7 +200,7 @@ export const routing: Chapter = {
       explanation: [
         {
           type: 'paragraph',
-          text: "`app.use` associe un **préfixe**, pas un chemin exact : tout ce qui commence par `/admin` passe par ce middleware, y compris les sous-chemins. `app.get` sur le même chemin, lui, ne répondrait qu'à `/admin` exactement.",
+          text: "`app.use` associe un « préfixe », pas un chemin exact : tout ce qui commence par `/admin` passe par ce middleware, y compris les sous-chemins. `app.get` sur le même chemin, lui, ne répondrait qu'à `/admin` exactement.",
         },
         {
           type: 'table',
@@ -274,7 +274,7 @@ export const routing: Chapter = {
         },
         {
           type: 'paragraph',
-          text: "Mais le code mémorisé, lui, reste : la réponse part avec un **statut 404 et un corps valide**, combinaison qui déroute n'importe quel client. C_est une panne plus sournoise qu'un vrai 404.",
+          text: "Mais le code mémorisé, lui, reste : la réponse part avec un « statut 404 et un corps valide », combinaison qui déroute n'importe quel client. C_est une panne plus sournoise qu'un vrai 404.",
         },
         {
           type: 'callout',
