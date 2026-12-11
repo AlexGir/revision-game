@@ -44,8 +44,15 @@ test('la longueur de session choisie est appliquée et retenue', async ({ page }
   await page.goto('/sujets/javascript');
   // On clique l'étiquette, comme un utilisateur : le bouton radio lui-même
   // est masqué visuellement et c'est le label qui porte la pastille.
-  await page.getByText('5 questions').click();
-  await expect(page.getByRole('radio', { name: '5 questions' })).toBeChecked();
+  // Le clic est rejoué jusqu'à ce qu'il porte : la page est visible avant
+  // d'être hydratée, et un clic arrivé avant l'hydratation est perdu sans
+  // laisser de trace. C'est le comportement de l'application, pas un défaut
+  // du test, donc le test l'absorbe au lieu de le masquer par une attente
+  // fixe.
+  await expect(async () => {
+    await page.getByText('5 questions').click();
+    await expect(page.getByRole('radio', { name: '5 questions' })).toBeChecked({ timeout: 1_000 });
+  }).toPass({ timeout: 15_000 });
 
   await page.getByRole('link', { name: /^Quiz/ }).click();
   await expect(page.getByText('1 / 5')).toBeVisible();

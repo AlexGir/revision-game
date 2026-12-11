@@ -10,8 +10,10 @@ test("l'accueil liste les sujets par catégorie", async ({ page }) => {
   await page.goto('/');
 
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Développement' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Langues' })).toBeVisible();
+  // `exact` est nécessaire : un sujet s'appelle « Développement assisté par
+  // IA », et un titre de catégorie n'a pas à être deviné par sous-chaîne.
+  await expect(page.getByRole('heading', { name: 'Développement', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Langues', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: /JavaScript/ })).toBeVisible();
 });
 
